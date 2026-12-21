@@ -1,16 +1,36 @@
-# React + Vite
-test
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Jasmitha Garre — Portfolio
 
-Currently, two official plugins are available:
+Personal portfolio built from the Figma file "Portfolio" with React, Vite, React Router and Tailwind CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
 
-## React Compiler
+| Route | Figma frame |
+| --- | --- |
+| `/` | 01 - Home |
+| `/work` | 02 - Projects |
+| `/work/costco` | 03 - Costco app redesign |
+| `/work/equal-games` | 04 - Equal Games |
+| `/work/beauty-bucket` | 05 - Beauty Bucket |
+| `/contact` | 06 - Contact |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Develop
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev     # local dev server
+npm run build   # production build in dist/
+npm run lint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Editing content
+
+- Contact details, the skills ticker and the project list: `src/lib/site.js`
+  (the LinkedIn and resume URLs are still TODO).
+- Costco high-fidelity gallery tabs: `src/pages/costco/gallery-data.js`.
+- Images live in `public/images/`. Prototype recordings were converted from GIF to MP4.
+- Colors and fonts are defined in `src/index.css`.
+
+## Deploying
+
+This is a single-page app with client-side routes, so the host must serve
+`index.html` for every path (for example, a rewrite of `/*` to `/index.html`).
