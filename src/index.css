@@ -20,6 +20,7 @@
   --font-anon: "Anonymous Pro", monospace;
   --font-dm-sans: "DM Sans Variable", sans-serif;
   --font-dm-serif: "DM Serif Display", serif;
+  --font-hand: "Caveat Variable", "Caveat", cursive;
   --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-sans: "Figtree Variable", sans-serif;
 
@@ -46,6 +47,44 @@ body {
   font-family: "Figtree Variable", system-ui, sans-serif;
 }
 
+/* Costco case file intro: the cover swings open, then pieces drop in. */
+.folder-cover {
+  animation: folder-open 1s cubic-bezier(0.6, 0, 0.3, 1) 0.25s both;
+  backface-visibility: hidden;
+}
+
+.folder-piece {
+  animation: folder-piece-in 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+@keyframes folder-open {
+  from {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: rotateY(-120deg);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes folder-piece-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
 #root {
   display: flex;
   min-height: 100vh;
@@ -56,7 +95,11 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .animate-ticker {
+  .animate-ticker,
+  .folder-piece {
     animation: none;
+  }
+  .folder-cover {
+    display: none;
   }
 }

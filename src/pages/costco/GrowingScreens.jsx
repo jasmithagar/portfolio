@@ -25,7 +25,9 @@ export default function GrowingScreens() {
     let frame = 0
     const update = () => {
       frame = 0
-      const progress = Math.min(Math.max(window.scrollY / 450, 0), 1)
+      // 0 when the row enters the bottom of the screen, 1 once it reaches the top.
+      const top = row.parentElement.getBoundingClientRect().top
+      const progress = Math.min(Math.max(1 - top / window.innerHeight, 0), 1)
       row.style.transform = `scale(${1 + progress * 0.12})`
     }
     const onScroll = () => {

@@ -6,6 +6,7 @@ import {
 } from '@/components/case-study/CaseStudyLayout'
 import { getProject } from '@/lib/site'
 import CaseStudyIndex from './CaseStudyIndex'
+import FolderIntro from './FolderIntro'
 import GrowingScreens from './GrowingScreens'
 import RedesignGallery from './RedesignGallery'
 const project = getProject('costco')
@@ -76,7 +77,10 @@ export default function CostcoPage() {
   usePageTitle('Costco App Redesign')
   return (
     <PageShell background="bg-sky">
-      <GrowingScreens />
+      <FolderIntro />
+      <div id="case-study" className="scroll-mt-2">
+        <GrowingScreens />
+      </div>
 
       <div className="mx-auto flex w-full max-w-[1280px]">
         <aside className="hidden w-[267px] shrink-0 border-r border-plum/30 pl-[42px] lg:block">
