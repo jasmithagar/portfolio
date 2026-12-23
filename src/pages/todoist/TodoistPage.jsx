@@ -75,7 +75,7 @@ const designResponses = [
     body: 'To make it easier for the user to navigate Todoist, a getting started tutorial helps them understand where everything is.',
   },
   {
-    title: 'HMW 02 - Making Projects',
+    title: 'HMW 01 - Making Projects',
     body: 'Having videos to follow along while creating your own projects, tasks, etc., helps users get comfortable with Todoist.',
   },
 ]
