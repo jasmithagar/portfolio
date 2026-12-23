@@ -95,7 +95,9 @@ export const projects = [
     sections: [
       { id: 'overview', label: 'Overview' },
       { id: 'research', label: 'Research' },
-      // TODO: add 'process' and 'reflection' once those sections have content in Figma.
+      { id: 'process', label: 'Process' },
+      { id: 'final-design', label: 'Final Design' },
+      // TODO: add 'reflection' once that section has content in Figma.
     ],
   },
 ]

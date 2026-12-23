@@ -3,6 +3,7 @@ import CaseStudyIndex from '@/components/case-study/CaseStudyIndex'
 import { getProject } from '@/lib/site'
 import usePageTitle from '@/lib/usePageTitle'
 import CompetitorTable from './CompetitorTable'
+import LowFiGallery from './LowFiGallery'
 const project = getProject('todoist')
 const facts = [
   { label: 'Role', value: 'Designer' },
@@ -44,22 +45,38 @@ const surveyStats = [
 ]
 const testingFindings = [
   {
-    title: 'Completed tasks were hard to recover.',
+    title: 'completed tasks were hard to recover.',
     body: 'Undo disappears after about 10 seconds.',
     quote: 'I easily could have missed that.',
   },
   {
-    title: 'Upcoming didn’t show the full week.',
+    title: 'upcoming didn’t show the full week.',
     body: 'Testers had to scroll sideways and lost their project colors.',
     quote: 'I wish it still showed the colors.',
   },
   {
-    title: 'Filters and priorities were confusing.',
+    title: 'filters and priorities were confusing.',
     body: 'Filters felt overwhelming, and priority levels were hard to tell apart.',
   },
   {
-    title: 'Some features needed explaining.',
+    title: 'some features needed explaining.',
     body: 'Ramble confused people or was ignored, and one tester wanted an in-depth introduction to all features.',
+  },
+]
+const competitorNotes = [
+  'We compared Todoist with ClickUp, Google Tasks, Notion, Trello and a physical list. Each teammate chose a different app and scored it on the features we thought people would use most on productivity apps.',
+  'Where Todoist does well: organization, ease of use and task details.',
+  'Where it falls behind: calendar and goal tracking. It was the only tool to score red on calendar.',
+  'Our takeaway: Todoist makes tasks easy to add, but gives less support for seeing and planning them over time.',
+]
+const designResponses = [
+  {
+    title: 'HMW 01 - Finding Tasks',
+    body: 'To make it easier for the user to navigate Todoist, a getting started tutorial helps them understand where everything is.',
+  },
+  {
+    title: 'HMW 02 - Making Projects',
+    body: 'Having videos to follow along while creating your own projects, tasks, etc., helps users get comfortable with Todoist.',
   },
 ]
 const questions = [
@@ -67,7 +84,7 @@ const questions = [
     id: 'modify',
     body: (
       <>
-        How might we make{' '}
+        how might we make{' '}
         <b>
           modifying <u>tasks</u>
         </b>{' '}
@@ -79,7 +96,7 @@ const questions = [
     id: 'view',
     body: (
       <>
-        How might we{' '}
+        how might we{' '}
         <b>
           organize a view of multiple <u>tasks</u>
         </b>{' '}
@@ -91,7 +108,7 @@ const questions = [
     id: 'labels',
     body: (
       <>
-        How might we make different{' '}
+        how might we make different{' '}
         <b>
           <u>task</u> labels
         </b>{' '}
@@ -100,6 +117,13 @@ const questions = [
     ),
   },
 ]
+function ChapterHeading({ children }) {
+  return (
+    <h2 className="font-azeret text-2xl leading-[1.32] font-black tracking-[-0.02em]">
+      {children}
+    </h2>
+  )
+}
 function Subheading({ children, className = 'text-lilac' }) {
   return (
     <h3
@@ -182,13 +206,16 @@ function Overview() {
 function Research() {
   return (
     <section id="research" className="scroll-mt-8">
-      <h2 className="font-azeret text-2xl leading-[1.32] font-black tracking-[-0.02em]">
-        research
-      </h2>
+      <ChapterHeading>research</ChapterHeading>
 
       <div className="mt-7">
         <Subheading>competitor analysis</Subheading>
-        <div className="mt-4 lg:mt-0">
+        <div className="mt-6 flex max-w-[871px] flex-col gap-4 font-anon text-base leading-[1.15]">
+          {competitorNotes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+        </div>
+        <div className="mt-8 lg:-ml-[21px]">
           <CompetitorTable />
         </div>
       </div>
@@ -196,7 +223,7 @@ function Research() {
       <div className="mt-10">
         <Subheading>user survey &amp; user testing</Subheading>
         <div className="mt-[29px]">
-          <Lead>Among 43 survey responses, we noticed...</Lead>
+          <Lead>among 43 survey responses, we noticed...</Lead>
         </div>
         <ul className="mt-[26px] grid gap-5 md:grid-cols-3 lg:pr-[30px] lg:pl-[68px] xl:gap-[60px]">
           {surveyStats.map(({ stat, body }) => (
@@ -210,7 +237,7 @@ function Research() {
           ))}
         </ul>
         <div className="mt-14">
-          <Lead>Among 10 user tests, we noticed...</Lead>
+          <Lead>among 10 user tests, we noticed...</Lead>
         </div>
         <div className="mt-[18px] max-w-[883px] rounded-xl bg-ink p-5 lg:-ml-[9px]">
           <ul className="list-disc pl-6 font-azeret text-base leading-[1.3] max-sm:space-y-3">
@@ -240,8 +267,65 @@ function Research() {
     </section>
   )
 }
-// The Figma frame also has "process" and "reflection" headings. They are left
-// out until there is content to put under them.
+function Process() {
+  return (
+    <section id="process" className="scroll-mt-8">
+      <ChapterHeading>process</ChapterHeading>
+      <p className="mt-2 max-w-[862px] font-anon text-base leading-[1.3] font-bold sm:pl-2">
+        Designed low-fidelity designs for a tutorial and quick start guide to
+        help users understand features.
+      </p>
+      <LowFiGallery />
+    </section>
+  )
+}
+function FinalDesign() {
+  return (
+    <section id="final-design" className="scroll-mt-8">
+      <ChapterHeading>final design</ChapterHeading>
+      <div className="mx-auto mt-8 max-w-[836px]">
+        <p className="mx-auto flex min-h-14 w-full max-w-[389px] items-center justify-around rounded-[25px] bg-lilac px-4 font-figtree text-base font-bold text-aubergine">
+          <span>tutorial</span>
+          <span>+</span>
+          <span>quick start guide</span>
+        </p>
+        <div className="mx-auto mt-[22px] max-w-[789px] font-figtree text-lilac">
+          <p className="text-xs leading-4 font-extrabold">MY WORK !</p>
+          <h3 className="mt-[5px] text-2xl leading-[1.3] font-extrabold text-white sm:text-[28px]">
+            Help Users Know How To Navigate The App
+          </h3>
+          <p className="mt-[5px] text-base leading-[21px]">
+            From our user research, we learned that users struggled to
+            understand filters and priorities, where certain tasks were, and
+            what Ramble was. The tutorial and quick start guide help users know
+            how Todoist works and get them running while they are still in the
+            website.
+          </p>
+        </div>
+        <img
+          src="/images/todoist/quick-start-laptop.png"
+          alt="Laptop showing the redesigned Todoist help menu, with Quick Start highlighted above Tutorials and Templates"
+          width={1975}
+          height={1210}
+          loading="lazy"
+          className="mx-auto mt-6 h-auto w-full max-w-[658px]"
+        />
+        <ul className="mt-7 grid gap-[9px] font-figtree text-aubergine sm:grid-cols-2">
+          {designResponses.map(({ title, body }) => (
+            <li key={title} className="min-h-[94px] rounded-xl bg-lilac p-3">
+              <h4 className="text-[13px] leading-[17px] font-extrabold">
+                {title}
+              </h4>
+              <p className="mt-[5px] text-sm leading-[19px]">{body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+// The Figma frame also has a "reflection" heading. It is left out until there
+// is content to put under it.
 export default function TodoistPage() {
   usePageTitle(project.title)
   return (
@@ -259,6 +343,8 @@ export default function TodoistPage() {
           <div className="flex min-w-0 flex-1 flex-col gap-[72px] px-5 pt-6 pb-24 sm:px-10 lg:pr-[18px] lg:pl-[38px]">
             <Overview />
             <Research />
+            <Process />
+            <FinalDesign />
           </div>
         </div>
       </div>
