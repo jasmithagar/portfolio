@@ -15,11 +15,16 @@ function useScrollOnNavigate() {
   }, [pathname, hash])
 }
 
-export default function PageShell({ children, background, variant = 'page' }) {
+export default function PageShell({
+  children,
+  background,
+  variant = 'page',
+  navBackground,
+}) {
   useScrollOnNavigate()
   return (
     <div className={`flex min-h-screen flex-1 flex-col ${background}`}>
-      <Navbar variant={variant} />
+      <Navbar variant={variant} background={navBackground} />
       <main className="flex flex-1 flex-col">{children}</main>
       <Footer variant={variant} />
     </div>

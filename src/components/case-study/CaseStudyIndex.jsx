@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react'
 /**
  * Sticky "In this case study" index. Each diamond fills in once the reader has
- * scrolled to its chapter.
+ * scrolled to its chapter. Use tone="dark" on dark page backgrounds.
  */
-export default function CaseStudyIndex({ sections }) {
+export default function CaseStudyIndex({
+  sections,
+  tone = 'light',
+  className = 'top-[234px]',
+}) {
+  const muted = tone === 'dark' ? 'text-white' : 'text-mauve'
+  const strong = tone === 'dark' ? 'text-white' : 'text-ink'
   const [reached, setReached] = useState(0)
   useEffect(() => {
     const update = () => {
@@ -26,9 +32,9 @@ export default function CaseStudyIndex({ sections }) {
   return (
     <nav
       aria-label="In this case study"
-      className="sticky top-[234px] flex w-48 flex-col gap-4"
+      className={`sticky flex w-48 flex-col gap-4 ${className}`}
     >
-      <p className="font-figtree text-xs leading-[17px] font-extrabold text-mauve">
+      <p className={`font-figtree text-xs leading-[17px] font-extrabold ${muted}`}>
         IN THIS CASE STUDY
       </p>
       <ul className="flex flex-col gap-4">
@@ -43,11 +49,11 @@ export default function CaseStudyIndex({ sections }) {
               >
                 <span
                   aria-hidden="true"
-                  className="text-[15px] leading-[21px] text-mauve"
+                  className={`text-[15px] leading-[21px] ${muted}`}
                 >
                   {filled ? '◆' : '◇'}
                 </span>
-                <span className="text-base leading-[23px] text-ink">
+                <span className={`text-base leading-[23px] ${strong}`}>
                   {section.label}
                 </span>
               </a>

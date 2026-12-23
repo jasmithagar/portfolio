@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import PageShell from '@/components/PageShell'
 import Star from '@/components/Star'
 import usePageTitle from '@/lib/usePageTitle'
-import { projects, site } from '@/lib/site'
+import { featuredProjects, site } from '@/lib/site'
 export default function HomePage() {
   usePageTitle(null)
   return (
@@ -90,7 +90,7 @@ function SelectedWorks() {
           three selected works
         </h2>
         <ul className="grid flex-1 gap-6 sm:grid-cols-3 md:gap-[44px]">
-          {projects.map((project) => (
+          {featuredProjects.map((project) => (
             <li key={project.slug}>
               <Link
                 to={`/work/${project.slug}`}

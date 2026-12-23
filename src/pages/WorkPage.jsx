@@ -18,9 +18,9 @@ export default function WorkPage() {
       <section className="bg-black px-5 pt-10 pb-12 sm:px-12">
         <div className="mx-auto flex max-w-[1184px] flex-col gap-6">
           <h2 className="font-figtree text-[28px] leading-[44px] font-bold text-white sm:text-4xl">
-            three selected works
+            four selected works
           </h2>
-          <ul className="grid gap-6 md:grid-cols-3">
+          <ul className="grid gap-6 md:grid-cols-2">
             {projects.map((project) => (
               <li key={project.slug}>
                 <Link
