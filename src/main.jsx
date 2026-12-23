@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import '@fontsource-variable/figtree'
 import '@fontsource-variable/azeret-mono'
+import '@fontsource-variable/azeret-mono/wght-italic.css'
 import '@fontsource-variable/source-serif-4/wght-italic.css'
 import '@fontsource/league-script'
 import '@fontsource-variable/inter'
@@ -16,6 +17,7 @@ import WorkPage from './pages/WorkPage.jsx'
 import CostcoPage from './pages/costco/CostcoPage.jsx'
 import EqualGamesPage from './pages/EqualGamesPage.jsx'
 import BeautyBucketPage from './pages/BeautyBucketPage.jsx'
+import TodoistPage from './pages/todoist/TodoistPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -27,6 +29,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/work/costco" element={<CostcoPage />} />
         <Route path="/work/equal-games" element={<EqualGamesPage />} />
         <Route path="/work/beauty-bucket" element={<BeautyBucketPage />} />
+        <Route path="/work/todoist" element={<TodoistPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>

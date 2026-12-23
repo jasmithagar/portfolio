@@ -5,7 +5,7 @@ import {
   ProjectFacts,
 } from '@/components/case-study/CaseStudyLayout'
 import { getProject } from '@/lib/site'
-import CaseStudyIndex from './CaseStudyIndex'
+import CaseStudyIndex from '@/components/case-study/CaseStudyIndex'
 import GrowingScreens from './GrowingScreens'
 import RedesignGallery from './RedesignGallery'
 const project = getProject('costco')

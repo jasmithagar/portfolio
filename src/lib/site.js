@@ -84,7 +84,23 @@ export const projects = [
       { id: 'next-steps', label: 'Next steps' },
     ],
   },
+  {
+    slug: 'todoist',
+    number: '04',
+    kicker: 'UX/Product design',
+    title: 'Todoist Redesign',
+    shortTitle: 'Todoist',
+    summary: 'Making Todoist easier to learn, scan, and organize.',
+    preview: '/images/projects/todoist-preview.png',
+    sections: [
+      { id: 'overview', label: 'Overview' },
+      { id: 'research', label: 'Research' },
+      // TODO: add 'process' and 'reflection' once those sections have content in Figma.
+    ],
+  },
 ]
+/** The three projects shown on the home page, in order. */
+export const featuredProjects = projects.slice(0, 3)
 export function getProject(slug) {
   const project = projects.find((p) => p.slug === slug)
   if (!project) throw new Error(`Unknown project: ${slug}`)
