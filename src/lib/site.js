@@ -93,11 +93,11 @@ export const projects = [
     summary: 'Making Todoist easier to learn, scan, and organize.',
     preview: '/images/projects/todoist-preview.png',
     sections: [
-      { id: 'overview', label: 'Overview' },
-      { id: 'research', label: 'Research' },
-      { id: 'process', label: 'Process' },
-      { id: 'final-design', label: 'Final Design' },
-      // TODO: add 'reflection' once that section has content in Figma.
+      { id: 'overview', label: 'overview' },
+      { id: 'research', label: 'research' },
+      { id: 'process', label: 'process' },
+      { id: 'final-design', label: 'final design' },
+      { id: 'closing', label: 'closing' },
     ],
   },
 ]

@@ -1,5 +1,5 @@
 const tools = [
-  'Click Up',
+  'ClickUp',
   'Google Tasks',
   'Notion',
   'Physical List',
@@ -17,7 +17,7 @@ const rows = [
   { label: 'Notification system', scores: 'ygyyry' },
   {
     label: 'Specification',
-    note: '(Deadlines + details abt task)',
+    note: '(Deadlines + details about task)',
     scores: 'gggygg',
   },
   { label: 'Calendar feature', scores: 'gygyyr' },
@@ -32,14 +32,14 @@ const ratings = {
 export default function CompetitorTable() {
   return (
     <>
-      <div className="rounded-3xl bg-aubergine-soft px-4 py-6 font-inter text-white sm:rounded-[68px] sm:px-10 sm:py-[42px] lg:pr-6 lg:pl-14">
+      <div className="rounded-xl bg-aubergine-soft px-4 pt-[29px] pb-7 font-azeret text-white sm:px-6">
         <div
           role="region"
           aria-label="Competitor comparison"
           tabIndex={0}
           className="relative overflow-x-auto"
         >
-          <table className="w-full min-w-[680px] border-collapse text-base">
+          <table className="w-full min-w-[815px] border-collapse text-sm leading-5">
             <thead>
               <tr>
                 <td />
@@ -47,7 +47,7 @@ export default function CompetitorTable() {
                   <th
                     key={tool}
                     scope="col"
-                    className="px-2 pb-6 font-bold whitespace-nowrap"
+                    className="h-[51px] px-2.5 pb-1 font-bold whitespace-nowrap last:pr-0"
                   >
                     {tool}
                   </th>
@@ -59,17 +59,17 @@ export default function CompetitorTable() {
                 <tr key={row.label}>
                   <th
                     scope="row"
-                    className="h-[47px] pr-3 leading-tight text-left font-semibold"
+                    className="h-[47px] pr-2.5 text-left font-bold whitespace-nowrap"
                   >
                     {row.label}
                     {row.note ? (
-                      <span className="block text-xs font-medium">
+                      <span className="-mb-3.5 block text-[11px] leading-[14px] font-normal">
                         {row.note}
                       </span>
                     ) : null}
                   </th>
                   {[...row.scores].map((score, i) => (
-                    <td key={tools[i]} className="text-center">
+                    <td key={tools[i]} className="px-2.5 text-center last:pr-0">
                       <span
                         aria-hidden="true"
                         className={`inline-block size-[22px] rounded-full align-middle ${ratings[score].color}`}
@@ -83,9 +83,9 @@ export default function CompetitorTable() {
           </table>
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-inter text-base font-bold">
+      <div className="mt-[22px] flex flex-wrap items-center justify-center gap-[11px] font-azeret text-sm leading-5 font-bold">
         <p>key:</p>
-        <ul className="flex gap-6">
+        <ul className="flex gap-[11px]">
           {Object.values(ratings).map((rating) => (
             <li key={rating.label} className="flex items-center gap-[11px]">
               <span

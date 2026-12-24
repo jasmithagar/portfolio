@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import TabBar from './TabBar'
 const lowFis = [
   {
     id: 'low-fi-1',
@@ -20,30 +21,13 @@ const lowFis = [
 export default function LowFiGallery() {
   const [activeId, setActiveId] = useState(lowFis[0].id)
   return (
-    <div className="mt-5">
-      <div
-        role="tablist"
-        aria-label="Low-fi designs"
-        className="mx-auto flex max-w-[389px] gap-[5px] rounded-[25px] bg-lilac p-1.5"
-      >
-        {lowFis.map(({ id, label }) => {
-          const selected = id === activeId
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              id={`tab-${id}`}
-              aria-selected={selected}
-              aria-controls={`panel-${id}`}
-              onClick={() => setActiveId(id)}
-              className={`min-h-11 flex-1 rounded-[19px] font-figtree text-base leading-[19px] font-bold whitespace-nowrap outline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white ${selected ? 'bg-aubergine text-white' : 'cursor-pointer text-aubergine hover:bg-aubergine/10'}`}
-            >
-              {label}
-            </button>
-          )
-        })}
-      </div>
+    <div>
+      <TabBar
+        label="Low-fi designs"
+        tabs={lowFis}
+        activeId={activeId}
+        onChange={setActiveId}
+      />
       {lowFis.map(({ id, alt }) => (
         <div
           key={id}
@@ -51,7 +35,7 @@ export default function LowFiGallery() {
           id={`panel-${id}`}
           aria-labelledby={`tab-${id}`}
           hidden={id !== activeId}
-          className="mx-auto mt-3.5 max-w-[789px]"
+          className="mt-3.5 rounded-xl bg-lilac p-3"
         >
           <img
             src={`/images/todoist/${id}.png`}
