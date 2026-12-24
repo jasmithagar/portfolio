@@ -6,8 +6,9 @@
   --color-plum: #1e0525;
   --color-lavender: #f5e9ff;
   --color-sky: #a2e3ff;
-  --color-sky-deep: #004a6a;
-  --color-navy: #050f25;
+  --color-ice: #d8fbff;
+  --color-cocoa: #31170c;
+  --color-cocoa-soft: #48261d;
   --color-aubergine: #16020b;
   --color-aubergine-soft: #321a3f;
   --color-ink: #210929;
@@ -17,6 +18,7 @@
   --font-figtree: "Figtree Variable", sans-serif;
   --font-azeret: "Azeret Mono Variable", monospace;
   --font-serif: "Source Serif 4 Variable", serif;
+  --font-serif-pro: "Source Serif Pro", serif;
   --font-script: "League Script", cursive;
   --font-inter: "Inter Variable", sans-serif;
   --font-anon: "Anonymous Pro", monospace;
