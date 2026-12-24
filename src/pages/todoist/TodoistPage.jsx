@@ -310,7 +310,7 @@ function FinalDesign() {
     <section id="final-design" className="scroll-mt-8">
       <ChapterHeading>final design</ChapterHeading>
 
-      <div className="mt-[18px]">
+      <div className="mt-[35px]">
         <Subheading>tutorial + quick start guide</Subheading>
         <p className={`mt-[5px] ${bodyText}`}>
           From our user research, we learned that users struggled to understand
@@ -318,10 +318,10 @@ function FinalDesign() {
           quick start guide help users learn how Todoist works and get them up
           and running without leaving the website.
         </p>
-        <div className="mx-auto mt-3.5 max-w-[658px]">
+        <div className="mx-auto mt-[22px] max-w-[602px]">
           <FinalDesignVideo />
         </div>
-        <ul className="mt-6 grid gap-4 font-azeret text-sm text-aubergine sm:grid-cols-2">
+        <ul className="mt-8 grid gap-4 font-azeret text-sm text-aubergine sm:mt-[61px] sm:grid-cols-2">
           {designResponses.map(({ title, body }) => (
             <li key={title} className="min-h-[94px] rounded-xl bg-lilac p-3">
               <h4 className="leading-[17px] font-bold">{title}</h4>
@@ -331,7 +331,7 @@ function FinalDesign() {
         </ul>
       </div>
 
-      <div className="mt-[45px]">
+      <div className="mt-[34px]">
         <Subheading>what my team designed</Subheading>
         <p className={`mt-[5px] mb-[22px] ${bodyText}`}>
           While I designed the tutorial and quick start guide, my teammates
