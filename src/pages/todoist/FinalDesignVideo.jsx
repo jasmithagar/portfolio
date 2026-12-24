@@ -20,7 +20,7 @@ export default function FinalDesignVideo() {
     else video.pause()
   }
   return (
-    <div className="group relative aspect-[1975/1210]">
+    <div className="group relative aspect-[1807/1194]">
       <video
         ref={videoRef}
         src="/videos/todoist/final-design.mp4"
@@ -33,20 +33,20 @@ export default function FinalDesignVideo() {
         preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="absolute top-[2%] left-[9.1%] h-[88.7%] w-[81.9%] object-cover"
+        className="absolute top-[3.4%] left-[10.15%] h-[85.8%] w-[79.8%]"
       />
       <img
         src="/images/todoist/laptop-frame.png"
         alt=""
-        width={1975}
-        height={1210}
+        width={1807}
+        height={1194}
         className="pointer-events-none absolute inset-0 size-full"
       />
       <button
         type="button"
         onClick={toggle}
         aria-label={playing ? 'Pause video' : 'Play video'}
-        className="absolute top-[2%] left-[9.1%] flex h-[88.7%] w-[81.9%] cursor-pointer items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-lilac"
+        className="absolute top-[3.4%] left-[10.15%] flex h-[85.8%] w-[79.8%] cursor-pointer items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-lilac"
       >
         <span
           aria-hidden="true"
