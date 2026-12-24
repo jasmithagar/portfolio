@@ -1,79 +1,63 @@
 import { Link } from 'react-router'
 import PageShell from '@/components/PageShell'
-import Star from '@/components/Star'
 import usePageTitle from '@/lib/usePageTitle'
 import { featuredProjects, site } from '@/lib/site'
 export default function HomePage() {
   usePageTitle(null)
   return (
-    <PageShell background="bg-sky" variant="home">
+    <PageShell background="bg-black" variant="home" navBackground="bg-mauve">
       <Hero />
       <SkillsTicker />
       <SelectedWorks />
     </PageShell>
   )
 }
-function Bubble({ className }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`absolute size-[50px] rounded-full border border-white/70 bg-[#8fb2ff]/80 shadow-[0_8px_10px_rgba(0,40,90,0.25)] ${className}`}
-    />
-  )
-}
+/**
+ * The polka dots and lace doily are one image, so the lettering is sized in
+ * --u, one pixel of the 1440 x 877 Figma hero, to stay centered on the doily.
+ * Below md the image is cropped to a square so the doily fills the screen.
+ * Below xl the top padding moves the doily clear of the navbar.
+ */
 function Hero() {
   return (
-    <section
-      id="about"
-      className="relative mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pt-24 pb-10 md:h-[768px] md:p-0"
-    >
-      <h1 className="text-center text-white md:absolute md:inset-x-0 md:top-[277px]">
-        <span className="block font-helvetica text-[26px] font-bold leading-[1.3] sm:text-[40px]">
-          JASMITHA GARRE’S
-        </span>
-        <span className="-mt-3 block font-script text-[76px] leading-[1.3] sm:-mt-5 sm:text-[128px]">
-          portfolio
-        </span>
-      </h1>
-
-      <div className="relative mt-12 w-full max-w-[572px] md:absolute md:top-[535px] md:left-[60px] md:mt-0">
-        <Bubble className="-top-[31px] -left-[9px]" />
-        <p className="rounded-3xl bg-sky-deep px-[31px] py-4 font-azeret text-[17px] leading-[1.45] text-white md:min-h-[91px]">
-          {site.intro}
-        </p>
-        <Bubble className="-right-[26px] -bottom-[19px]" />
-      </div>
-
-      <div className="relative mt-28 w-[220px] self-end md:absolute md:right-0 md:bottom-5 md:mt-0 md:w-[291px]">
-        <Star
-          className="absolute -top-[92px] right-[30px] w-[65px]"
-          rotate={20}
-        />
-        <Star className="absolute -top-14 right-3 w-14" />
+    <section id="about" className="@container bg-cocoa pt-11 xl:pt-0">
+      <div className="relative h-[calc(877*var(--u))] overflow-hidden [--u:calc(100cqw/877)] md:[--u:calc(100cqw/1440)]">
         <img
-          src="/images/home/avatar.png"
-          alt="Pixel-art avatar of Jasmitha"
-          width={291}
-          height={279}
-          className="h-auto w-full [image-rendering:pixelated]"
+          src="/images/home/hero-doily.png"
+          alt=""
+          width={1366}
+          height={768}
+          className="absolute inset-0 size-full object-cover"
         />
+        <h1 className="absolute inset-0 text-mauve">
+          <img
+            src="/images/home/name-lettering.svg"
+            alt="Jasmitha Garre’s"
+            width={535}
+            height={41}
+            className="absolute top-[calc(359*var(--u))] left-1/2 h-auto w-[calc(535*var(--u))] max-w-none -translate-x-1/2"
+          />{' '}
+          <span className="absolute inset-x-0 top-[calc(373*var(--u))] text-center font-serif-pro text-[calc(128*var(--u))] leading-[1.3]">
+            portfolio
+          </span>
+        </h1>
       </div>
     </section>
   )
 }
 function SkillsTicker() {
-  const items = site.skills.join('  ·  ')
+  const items = site.skills.join(' · ')
   return (
     <section
       aria-label="Skills and interests"
-      className="overflow-hidden bg-navy py-[19px]"
+      className="overflow-hidden bg-sky py-[18px]"
     >
       <p className="sr-only">{site.skills.join(', ')}</p>
       <div aria-hidden="true" className="flex w-max animate-ticker">
         {[0, 1].map((copy) => (
           <span
             key={copy}
-            className="pr-[2ch] pl-[27px] font-azeret text-xl leading-[1.55] whitespace-pre text-white sm:text-2xl"
+            className="pl-[27px] font-azeret text-xl leading-[1.55] whitespace-pre text-cocoa-soft sm:text-2xl"
           >
             {items} ·
           </span>
@@ -85,16 +69,16 @@ function SkillsTicker() {
 function SelectedWorks() {
   return (
     <section className="border-y border-white bg-black">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-10 md:h-[316px] md:flex-row md:items-center md:gap-[44px] md:py-0">
-        <h2 className="shrink-0 font-helvetica text-[40px] leading-[40px] font-bold text-white md:w-[180px] md:text-[48px]">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-10 md:flex-row md:items-center md:gap-[37px] md:px-8 md:pt-[43px] md:pb-[27px] xl:pr-[82px]">
+        <h2 className="shrink-0 font-helvetica text-[40px] leading-[40px] font-bold text-ice md:w-[220px] md:text-[48px]">
           three selected works
         </h2>
-        <ul className="grid flex-1 gap-6 sm:grid-cols-3 md:gap-[44px]">
+        <ul className="grid flex-1 gap-6 sm:grid-cols-3 md:gap-[37px]">
           {featuredProjects.map((project) => (
             <li key={project.slug}>
               <Link
                 to={`/work/${project.slug}`}
-                className="group relative block aspect-[332/227] overflow-hidden bg-plum outline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
+                className="group relative block aspect-[332/229] overflow-hidden bg-plum outline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
               >
                 <img
                   src={project.preview}
