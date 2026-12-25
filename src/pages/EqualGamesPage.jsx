@@ -8,8 +8,8 @@ import CaseStudyLayout, {
   SectionHeading,
 } from '@/components/case-study/CaseStudyLayout'
 import ProjectSidebar from '@/components/case-study/ProjectSidebar'
-// TODO: add the live Equal Games site URL.
-const websiteUrl = null
+// The original site, still in use. TODO: swap in the new site once it launches.
+const websiteUrl = 'https://gooddesignforall.com/a11y_new/#/'
 const studies = [
   {
     label: 'Old',
@@ -119,20 +119,14 @@ export default function EqualGamesPage() {
           <div className="w-[231px]">
             <SectionHeading id="website">Website:</SectionHeading>
           </div>
-          {websiteUrl ? (
-            <a
-              href={websiteUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="font-inter text-[15px] leading-[1.45] text-plum underline-offset-4 hover:underline"
-            >
-              Visit the website ↗
-            </a>
-          ) : (
-            <p className="font-inter text-[15px] leading-[1.45] text-plum">
-              Website link to add ↗
-            </p>
-          )}
+          <a
+            href={websiteUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-inter text-[15px] leading-[1.45] text-plum underline-offset-4 hover:underline"
+          >
+            Visit the current website ↗
+          </a>
         </section>
 
         <section className="mt-14">
