@@ -174,8 +174,8 @@ function Hero() {
   return (
     <header className="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-5 py-14 lg:min-h-[794px] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-0 lg:py-10 lg:pr-[17px] lg:pl-[90px]">
       <div className="flex flex-col items-center gap-[18px] text-center">
-        <h1 className="font-azeret text-[40px] leading-[1.3] font-semibold sm:text-5xl">
-          TODOIST
+        <h1 className="font-azeret text-[36px] leading-[1.3] font-semibold sm:text-5xl">
+          TODOIST WEBSITE REDESIGN
         </h1>
         <p className="rounded-xl bg-lilac px-[23px] py-[5px] font-azeret text-sm leading-[21px] font-bold text-[#31170c]">
           UX/PRODUCT DESIGN

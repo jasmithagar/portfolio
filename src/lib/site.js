@@ -39,25 +39,40 @@ export const site = {
 }
 export const projects = [
   {
-    slug: 'costco',
+    slug: 'todoist',
     number: '01',
+    kicker: 'UX/Product design',
+    title: 'Todoist Website Redesign',
+    shortTitle: 'Todoist',
+    summary: 'Making Todoist easier to learn, scan, and organize.',
+    preview: '/images/projects/todoist-preview.png',
+    sections: [
+      { id: 'overview', label: 'overview' },
+      { id: 'research', label: 'research' },
+      { id: 'process', label: 'process' },
+      { id: 'final-design', label: 'final design' },
+      { id: 'closing', label: 'closing' },
+    ],
+  },
+  {
+    slug: 'costco',
+    number: '02',
     kicker: 'Mobile experience',
     title: 'Costco App Redesign',
     shortTitle: 'Costco',
     summary: 'Making Costco’s mobile storefront easier to navigate.',
     preview: '/images/projects/costco-preview.png',
     sections: [
-      { id: 'overview', label: 'Overview' },
-      { id: 'user-research', label: 'User research' },
-      { id: 'research-synthesis', label: 'Research synthesis' },
-      { id: 'how-might-we', label: 'How might we?' },
-      { id: 'paper-low-fi', label: 'Paper & low-fi' },
-      { id: 'high-fidelity', label: 'High-fidelity designs' },
+      { id: 'overview', label: 'overview' },
+      { id: 'research', label: 'research' },
+      { id: 'process', label: 'process' },
+      { id: 'final-design', label: 'final design' },
+      // TODO: add "closing" once the what's next and reflection text is written.
     ],
   },
   {
     slug: 'equal-games',
-    number: '02',
+    number: '03',
     kicker: 'Accessible play',
     title: 'Equal Games',
     shortTitle: 'Equal Games',
@@ -71,7 +86,7 @@ export const projects = [
   },
   {
     slug: 'beauty-bucket',
-    number: '03',
+    number: '04',
     kicker: 'Discover & save',
     title: 'Beauty Bucket',
     shortTitle: 'Beauty Bucket',
@@ -84,24 +99,8 @@ export const projects = [
       { id: 'next-steps', label: 'Next steps' },
     ],
   },
-  {
-    slug: 'todoist',
-    number: '04',
-    kicker: 'UX/Product design',
-    title: 'Todoist Redesign',
-    shortTitle: 'Todoist',
-    summary: 'Making Todoist easier to learn, scan, and organize.',
-    preview: '/images/projects/todoist-preview.png',
-    sections: [
-      { id: 'overview', label: 'overview' },
-      { id: 'research', label: 'research' },
-      { id: 'process', label: 'process' },
-      { id: 'final-design', label: 'final design' },
-      { id: 'closing', label: 'closing' },
-    ],
-  },
 ]
-/** The three projects shown on the home page, in order. */
+/** The three projects shown on the home and projects pages, in order. */
 export const featuredProjects = projects.slice(0, 3)
 export function getProject(slug) {
   const project = projects.find((p) => p.slug === slug)

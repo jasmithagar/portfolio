@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import TabBar from './TabBar'
+import TabBar from '@/components/case-study/TabBar'
 // A tab with more than one view gets buttons that switch between its views.
 const tabs = [
   {

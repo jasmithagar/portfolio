@@ -20,11 +20,12 @@ export default function PageShell({
   background,
   variant = 'page',
   navBackground,
+  navTone,
 }) {
   useScrollOnNavigate()
   return (
     <div className={`relative flex min-h-screen flex-1 flex-col ${background}`}>
-      <Navbar variant={variant} background={navBackground} />
+      <Navbar variant={variant} background={navBackground} tone={navTone} />
       <main className="flex flex-1 flex-col">{children}</main>
       <Footer variant={variant} />
     </div>
