@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import TabBar from './TabBar'
+import TabBar from '@/components/case-study/TabBar'
 const lowFis = [
   {
     id: 'low-fi-1',

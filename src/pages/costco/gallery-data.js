@@ -3,51 +3,46 @@ const recording = (name) => ({
   src: `/images/costco/${name}-poster.png`,
   video: `/images/costco/${name}.mp4`,
 })
-export const galleryAreas = [
-  {
-    id: 'landing',
-    tab: 'landing page',
-    eyebrow: 'MY WORK !',
-    title: 'A clearer starting point for every trip',
-    body: 'Repeated links, competing promotions, and inconsistent styling made the old landing page harder to scan. I moved What’s New up and grouped the rest into clear sections.',
-    screens: [
-      {
-        label: 'Original Explore tab',
-        stage: 'before',
-        src: img('original-explore'),
-      },
-      { label: 'What’s New up front', stage: 'after', src: img('whats-new') },
-      {
-        label: 'Department browsing',
-        stage: 'after',
-        src: img('department-browsing'),
-      },
-      // The Figma frame for this screen is empty; this uses the remaining landing-page screenshot.
-      {
-        label: 'Selected For You',
-        stage: 'after',
-        src: img('selected-for-you'),
-      },
-    ],
-    hmw: [
-      {
-        title: 'HMW 01 · Reduce overload',
-        body: 'Use consistent product cards and a clearer page hierarchy.',
-      },
-      {
-        title: 'HMW 02 · Surface useful features',
-        body: 'Bring What’s New and priority actions higher on the page.',
-      },
-      {
-        title: 'HMW 03 · Save time',
-        body: 'Use purchase-based recommendations to make browsing more relevant.',
-      },
-    ],
-  },
+/** Jasmitha's own part of the redesign. */
+export const landingPage = {
+  title: 'A clearer starting point for every trip',
+  body: 'Repeated links, competing promotions, and inconsistent styling made the old landing page harder to scan. I moved What’s New up and grouped the rest into clear sections.',
+  screens: [
+    {
+      label: 'Original Explore tab',
+      stage: 'before',
+      src: img('original-explore'),
+    },
+    { label: 'What’s New up front', stage: 'after', src: img('whats-new') },
+    {
+      label: 'Department browsing',
+      stage: 'after',
+      src: img('department-browsing'),
+    },
+    // Figma has a recording here that can't be exported, so this is a still of the same section.
+    { label: 'Selected For You', stage: 'after', src: img('hero-4') },
+  ],
+  hmw: [
+    {
+      title: 'HMW 01 · Reduce overload',
+      body: 'Use consistent product cards and a clearer page hierarchy.',
+    },
+    {
+      title: 'HMW 02 · Surface useful features',
+      body: 'Bring What’s New and priority actions higher on the page.',
+    },
+    {
+      title: 'HMW 03 · Save time',
+      body: 'Use purchase-based recommendations to make browsing more relevant.',
+    },
+  ],
+}
+/** Teammates' parts, one tab each. */
+export const teamAreas = [
   {
     id: 'shop',
-    tab: 'shop',
-    eyebrow: 'TEAM WORK   /   SHOPPING',
+    label: 'shop',
+    designer: 'Megan Tran',
     title: 'Get to the right aisle faster',
     body: 'The team brought popular categories forward, added search suggestions, and made sorting and filtering easier to scan.',
     screens: [
@@ -81,8 +76,8 @@ export const galleryAreas = [
   },
   {
     id: 'warehouse',
-    tab: 'warehouse',
-    eyebrow: 'TEAM WORK   /   WAREHOUSE',
+    label: 'warehouse',
+    designer: 'Brianna Regione',
     title: 'Know what to expect before arriving',
     body: 'The team reorganized warehouse information around trip planning, with crowd levels, store details, and a path to a store map.',
     screens: [
@@ -119,8 +114,8 @@ export const galleryAreas = [
   },
   {
     id: 'services',
-    tab: 'services',
-    eyebrow: 'TEAM WORK   /   SERVICES',
+    label: 'services',
+    designer: 'Diana Ngo & Michelle Yi',
     title: 'Give Costco services their own home',
     body: 'Tools that used to sit in Warehouse have a dedicated Services area. ReMember Services are grouped separately so they’re easier to find.',
     screens: [
@@ -148,8 +143,8 @@ export const galleryAreas = [
   },
   {
     id: 'account',
-    tab: 'account & lists',
-    eyebrow: 'TEAM WORK   /   ACCOUNT',
+    label: 'account & lists',
+    designer: 'Diana Ngo & Michelle Yi',
     title: 'Make membership and lists easier to reach',
     body: 'The redesign puts the digital membership card up front and keeps creating and managing lists inside the app.',
     screens: [
@@ -187,8 +182,8 @@ export const galleryAreas = [
   },
   {
     id: 'cart',
-    tab: 'cart & items',
-    eyebrow: 'TEAM WORK   /   PRODUCT & CART',
+    label: 'cart & items',
+    designer: 'Diana Ngo & Michelle Yi',
     title: 'Make the next step clear from item to cart',
     body: 'In testing, adding groceries could send shoppers into Same-Day. The team explored a clearer Add to Cart action and more visible fulfillment options.',
     screens: [
