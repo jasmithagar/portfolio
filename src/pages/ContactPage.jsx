@@ -71,12 +71,14 @@ export default function ContactPage() {
               value={contact.linkedin.label}
               href={contact.linkedin.href}
             />
-            <ContactRow
-              label="RESUME"
-              value={contact.resume.label}
-              href={contact.resume.href}
-              small
-            />
+            {contact.resume.href ? (
+              <ContactRow
+                label="RESUME"
+                value={contact.resume.label}
+                href={contact.resume.href}
+                small
+              />
+            ) : null}
           </div>
           <ScallopTrim direction="up" id="scallop-bottom" />
           <div className="h-3 bg-black" />

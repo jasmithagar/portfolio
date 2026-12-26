@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import TabBar from './TabBar'
+import TabBar from '@/components/case-study/TabBar'
 // A tab with more than one view gets buttons that switch between its views.
 const tabs = [
   {
@@ -75,7 +75,7 @@ function ViewButtons({ views, active, onChange }) {
           type="button"
           aria-pressed={i === active}
           onClick={() => onChange(i)}
-          className={`rounded-[14.5px] border px-3.5 py-1 text-sm leading-[19px] font-bold outline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-aubergine ${i === active ? 'border-aubergine-soft bg-aubergine-soft text-white' : 'cursor-pointer border-aubergine hover:bg-aubergine/10'}`}
+          className={`rounded-[14.5px] border px-3.5 py-1 text-sm leading-[19px] font-bold outline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-cocoa ${i === active ? 'border-cocoa bg-cocoa text-white' : 'cursor-pointer border-cocoa hover:bg-cocoa/10'}`}
         >
           {title}
         </button>
@@ -93,7 +93,7 @@ function TeamPanel({ tab, hidden }) {
       id={`panel-${id}`}
       aria-labelledby={`tab-${id}`}
       hidden={hidden}
-      className="mt-3.5 rounded-xl bg-lilac p-3 font-azeret text-aubergine lg:min-h-[734px]"
+      className="mt-5 rounded-xl bg-sky px-3 pt-3 pb-4 font-azeret text-cocoa"
     >
       <img
         key={view.image}
@@ -104,7 +104,7 @@ function TeamPanel({ tab, hidden }) {
         loading="lazy"
         className="h-auto w-full rounded-lg"
       />
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         {views.length > 1 ? (
           <ViewButtons views={views} active={active} onChange={setActive} />
         ) : (
@@ -112,8 +112,8 @@ function TeamPanel({ tab, hidden }) {
         )}
         <p className="text-sm leading-[19px]">Designed by {designer}</p>
       </div>
-      <p className="mt-2 text-base leading-[21px] font-medium">{view.body}</p>
-      <p className="mt-2 text-sm leading-[19px] font-bold text-mauve">
+      <p className="mt-3 text-base leading-[21px] font-medium">{view.body}</p>
+      <p className="mt-3 text-sm leading-[19px] font-bold text-navy">
         {view.questions}
       </p>
     </div>

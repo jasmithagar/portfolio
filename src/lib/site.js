@@ -5,11 +5,15 @@
 export const site = {
   name: 'Jasmitha Garre',
   footerTagline: 'create your dreams',
+  // The about and resume links stay hidden until they have an address.
+  aboutHref: null, // TODO: set to '/about' once the About Me page is built.
   year: 2026,
   intro: 'a senior at university of illinois urbana-champaign',
   skills: [
     'Figma',
+    'Figma Make',
     'UX research',
+    'Claude',
     'Prototyping',
     'Canva',
     'JavaScript',
@@ -27,8 +31,7 @@ export const site = {
     email: 'jasmithagarre@gmail.com',
     linkedin: {
       label: 'jasmitha.garre',
-      // TODO: paste the full LinkedIn profile URL.
-      href: null,
+      href: 'https://www.linkedin.com/in/jasmithagarre',
     },
     resume: {
       label: 'Resume link to add',
@@ -39,8 +42,24 @@ export const site = {
 }
 export const projects = [
   {
-    slug: 'costco',
+    slug: 'todoist',
     number: '01',
+    kicker: 'UX/Product design',
+    title: 'Todoist Website Redesign',
+    shortTitle: 'Todoist',
+    summary: 'Making Todoist easier to learn, scan, and organize.',
+    preview: '/images/projects/todoist-preview.png',
+    sections: [
+      { id: 'overview', label: 'overview' },
+      { id: 'research', label: 'research' },
+      { id: 'process', label: 'process' },
+      { id: 'final-design', label: 'final design' },
+      { id: 'closing', label: 'closing' },
+    ],
+  },
+  {
+    slug: 'costco',
+    number: '02',
     kicker: 'Mobile experience',
     title: 'Costco App Redesign',
     shortTitle: 'Costco',
@@ -57,21 +76,21 @@ export const projects = [
   },
   {
     slug: 'equal-games',
-    number: '02',
+    number: '03',
     kicker: 'Accessible play',
     title: 'Equal Games',
     shortTitle: 'Equal Games',
     summary: 'Learn web accessibility through games.',
     preview: '/images/projects/equal-games-preview.png',
     sections: [
-      { id: 'background', label: 'Background' },
-      { id: 'website', label: 'Website' },
-      { id: 'thoughts', label: 'Thoughts' },
+      { id: 'background', label: 'background' },
+      { id: 'website', label: 'website' },
+      { id: 'thoughts', label: 'thoughts' },
     ],
   },
   {
     slug: 'beauty-bucket',
-    number: '03',
+    number: '04',
     kicker: 'Discover & save',
     title: 'Beauty Bucket',
     shortTitle: 'Beauty Bucket',
@@ -84,24 +103,14 @@ export const projects = [
       { id: 'next-steps', label: 'Next steps' },
     ],
   },
-  {
-    slug: 'todoist',
-    number: '04',
-    kicker: 'UX/Product design',
-    title: 'Todoist Redesign',
-    shortTitle: 'Todoist',
-    summary: 'Making Todoist easier to learn, scan, and organize.',
-    preview: '/images/projects/todoist-preview.png',
-    sections: [
-      { id: 'overview', label: 'overview' },
-      { id: 'research', label: 'research' },
-      { id: 'process', label: 'process' },
-      { id: 'final-design', label: 'final design' },
-      { id: 'closing', label: 'closing' },
-    ],
-  },
 ]
-/** The three projects shown on the home page, in order. */
+/** Main links, shared by the navbar and footer. Links with no address are left out. */
+export const mainLinks = [
+  { label: 'work', href: '/work' },
+  { label: 'about', href: site.aboutHref },
+  { label: 'resume', href: site.contact.resume.href, newTab: true },
+].filter((link) => link.href)
+/** The three projects shown on the home and projects pages, in order. */
 export const featuredProjects = projects.slice(0, 3)
 export function getProject(slug) {
   const project = projects.find((p) => p.slug === slug)
