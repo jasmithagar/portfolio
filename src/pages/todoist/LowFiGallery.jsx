@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import TabBar from './TabBar'
+import TabBar from '@/components/case-study/TabBar'
 const lowFis = [
   {
     id: 'low-fi-1',
@@ -35,7 +35,7 @@ export default function LowFiGallery() {
           id={`panel-${id}`}
           aria-labelledby={`tab-${id}`}
           hidden={id !== activeId}
-          className="mt-3.5 rounded-xl bg-lilac p-3"
+          className="mt-5 rounded-xl bg-sky p-3"
         >
           <img
             src={`/images/todoist/${id}.png`}

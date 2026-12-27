@@ -46,11 +46,11 @@ export default function FinalDesignVideo() {
         type="button"
         onClick={toggle}
         aria-label={playing ? 'Pause video' : 'Play video'}
-        className="absolute top-[3.4%] left-[10.15%] flex h-[85.8%] w-[79.8%] cursor-pointer items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-lilac"
+        className="absolute top-[3.4%] left-[10.15%] flex h-[85.8%] w-[79.8%] cursor-pointer items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-sky"
       >
         <span
           aria-hidden="true"
-          className={`flex size-14 items-center justify-center rounded-full bg-aubergine/80 transition-opacity ${playing ? 'opacity-0 group-focus-within:opacity-100 group-hover:opacity-100' : ''}`}
+          className={`flex size-14 items-center justify-center rounded-full bg-cocoa/80 transition-opacity ${playing ? 'opacity-0 group-focus-within:opacity-100 group-hover:opacity-100' : ''}`}
         >
           <svg viewBox="0 0 24 24" className="size-6 fill-white">
             <path

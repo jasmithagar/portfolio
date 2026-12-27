@@ -32,7 +32,7 @@ const ratings = {
 export default function CompetitorTable() {
   return (
     <>
-      <div className="rounded-xl bg-aubergine-soft px-4 pt-[29px] pb-7 font-azeret text-white sm:px-6">
+      <div className="rounded-xl bg-[#0d0c19] px-4 pt-[29px] pb-7 font-azeret text-white sm:px-6">
         <div
           role="region"
           aria-label="Competitor comparison"
@@ -83,7 +83,7 @@ export default function CompetitorTable() {
           </table>
         </div>
       </div>
-      <div className="mt-[22px] flex flex-wrap items-center justify-center gap-[11px] font-azeret text-sm leading-5 font-bold">
+      <div className="flex min-h-[45px] flex-wrap items-center justify-center gap-[11px] font-azeret text-sm leading-5 font-bold">
         <p>key:</p>
         <ul className="flex gap-[11px]">
           {Object.values(ratings).map((rating) => (

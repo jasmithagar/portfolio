@@ -1,5 +1,13 @@
 import PageShell from '@/components/PageShell'
-import CaseStudyIndex from '@/components/case-study/CaseStudyIndex'
+import {
+  CaseStudyBody,
+  CaseStudyHero,
+  Chapter,
+  Lead,
+  Subsection,
+  TitledNotes,
+  bodyText,
+} from '@/components/case-study/CaseStudyParts'
 import { getProject } from '@/lib/site'
 import usePageTitle from '@/lib/usePageTitle'
 import CompetitorTable from './CompetitorTable'
@@ -10,7 +18,7 @@ const project = getProject('todoist')
 const facts = [
   { label: 'Role', value: 'Designer' },
   { label: 'Duration', value: 'Fall 2026' },
-  { label: 'Tools', value: 'Figma & Figma Make' },
+  { label: 'Tools', value: 'Figma, Figma Make' },
   {
     label: 'Team',
     value: 'Megan Tran, Julia Vogrich, Suyi Jiang, Maddie Moore',
@@ -21,8 +29,8 @@ const surveyStats = [
     stat: '58%',
     body: (
       <>
-        of users <b>favorite</b> aspects are <b>visual organization methods</b>{' '}
-        (e.g. color coding, filtering, and timeblocking)
+        of users’ <b>favorite</b> aspects are <b>visual organization methods</b>{' '}
+        (e.g., color coding, filtering, and time blocking)
       </>
     ),
   },
@@ -52,7 +60,7 @@ const testingFindings = [
   },
   {
     title: 'undoing a completed task',
-    body: "Another issue our team tested for was bringing a project task back after checking it off. Our user testing showed us that this was hard for users to accomplish unless they clicked undo fast enough. In Jakob Nielsen's 10 Usability Heuristics, #3 is about providing “emergency exits” for an unwanted action. If a user accidentally checks off a task that has not been completed, then there should be a solution that lasts longer than 10 seconds.",
+    body: 'Another issue our team tested for was bringing a project task back after checking it off. Our user testing showed us that this was hard for users to accomplish unless they clicked undo fast enough. In Jakob Nielsen’s 10 Usability Heuristics, #3 is about providing “emergency exits” for an unwanted action. If a user accidentally checks off a task that has not been completed, then there should be a solution that lasts longer than 10 seconds.',
   },
   {
     title: 'labels, filters, and priorities',
@@ -135,275 +143,188 @@ const questions = [
     ),
   },
 ]
-function ChapterHeading({ children }) {
-  return (
-    <h2 className="font-figtree text-2xl leading-[1.32] font-black">
-      {children}
-    </h2>
-  )
-}
-function Subheading({ children }) {
-  return (
-    <h3 className="font-azeret text-xl leading-[1.24] font-black text-lilac italic">
-      {children}
-    </h3>
-  )
-}
-function Lead({ children }) {
-  return (
-    <p className="font-azeret text-base leading-[1.2] font-bold">{children}</p>
-  )
-}
-const bodyText = 'font-azeret text-base leading-[21px] font-medium'
-/** A list of short titled paragraphs. */
-function TitledNotes({ notes }) {
-  return (
-    <div className="flex flex-col gap-[25px]">
-      {notes.map(({ title, body }) => (
-        <div key={title}>
-          <h4 className="font-azeret text-base leading-[21px] font-bold">
-            {title}
-          </h4>
-          <p className={`mt-2 ${bodyText}`}>{body}</p>
-        </div>
-      ))}
-    </div>
-  )
-}
-function Hero() {
-  return (
-    <header className="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-5 py-14 lg:min-h-[794px] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-0 lg:py-10 lg:pr-[17px] lg:pl-[90px]">
-      <div className="flex flex-col items-center gap-[18px] text-center">
-        <h1 className="font-azeret text-[40px] leading-[1.3] font-semibold sm:text-5xl">
-          TODOIST
-        </h1>
-        <p className="rounded-xl bg-lilac px-[23px] py-[5px] font-azeret text-sm leading-[21px] font-bold text-[#31170c]">
-          UX/PRODUCT DESIGN
-        </p>
-        <dl className="flex w-60 flex-col gap-[13px] font-azeret leading-[1.3] uppercase">
-          {facts.map((fact) => (
-            <div key={fact.label} className="grid grid-cols-2 items-center">
-              <dt className="text-base leading-[1.3] font-bold">
-                {fact.label}
-              </dt>
-              <dd className="text-xs leading-[1.3]">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <img
-        src="/images/todoist/tutorial-laptop.png"
-        alt="Laptop showing the redesigned Todoist tutorials window, open on the Understand Your Workspace lesson"
-        width={1952}
-        height={1238}
-        className="mx-auto h-auto w-full max-w-[830px]"
-      />
-    </header>
-  )
-}
 function Overview() {
   return (
-    <section id="overview" className="scroll-mt-8">
-      <ChapterHeading>overview</ChapterHeading>
-      <div className="mt-7 rounded-xl bg-lilac px-3 pt-[7px] pb-[15px] font-azeret text-aubergine">
-        <h3 className="text-xl leading-[21px] font-extrabold text-mauve italic">
+    <Chapter id="overview" title="overview">
+      <div className="rounded-xl bg-sky px-3 pt-2.5 pb-3.5 font-azeret text-cocoa">
+        <h3 className="text-xl leading-[21px] font-extrabold text-navy italic">
           context
         </h3>
         <p className={`mt-[9px] ${bodyText}`}>
           Todoist is a productivity website that allows users to add tasks and
-          dates, allowing them to categorize by priority and by project.
+          dates, allowing them to categorize tasks by priority and by project.
         </p>
       </div>
-      <div className="mt-9">
-        <Subheading>the problem</Subheading>
-        <div className={`mt-4 flex flex-col gap-[21px] ${bodyText}`}>
-          <p>
-            However, Todoist struggles to consolidate information in a
-            digestible way. This includes the visual formatting of tasks and
-            aggregation of categories.
-          </p>
-          <p>
-            Our team wanted to discover how we might redesign Todoist to create
-            a more intuitive experience for users.
-          </p>
-        </div>
-      </div>
-    </section>
+      <Subsection title="the problem">
+        <p className={bodyText}>
+          However, Todoist struggles to consolidate information in a digestible
+          way. This includes the visual formatting of tasks and aggregation of
+          categories.
+        </p>
+        <p className={bodyText}>
+          Our team wanted to discover how we might redesign Todoist to create a
+          more intuitive experience for users.
+        </p>
+      </Subsection>
+    </Chapter>
   )
 }
 function Research() {
   return (
-    <section id="research" className="scroll-mt-8">
-      <ChapterHeading>research</ChapterHeading>
+    <Chapter id="research" title="research">
+      <Subsection title="competitor analysis">
+        {competitorNotes.map((note) => (
+          <p key={note} className={bodyText}>
+            {note}
+          </p>
+        ))}
+        <CompetitorTable />
+      </Subsection>
 
-      <div className="mt-5">
-        <Subheading>competitor analysis</Subheading>
-        <div className={`mt-[17px] flex flex-col gap-[21px] ${bodyText}`}>
-          {competitorNotes.map((note) => (
-            <p key={note}>{note}</p>
-          ))}
-        </div>
-        <div className="mt-7">
-          <CompetitorTable />
-        </div>
-      </div>
-
-      <div className="mt-[42px]">
-        <Subheading>user survey &amp; user testing</Subheading>
-        <div className="mt-[17px]">
-          <Lead>among 43 survey responses, we noticed...</Lead>
-        </div>
-        <ul className="mt-[17px] grid gap-4 md:grid-cols-3">
+      <Subsection title="user survey &amp; user testing">
+        <Lead>among 43 survey responses, we noticed...</Lead>
+        <ul className="grid gap-4 md:grid-cols-3">
           {surveyStats.map(({ stat, body }) => (
             <li
               key={stat}
-              className="flex flex-col gap-1.5 rounded-xl bg-lilac p-[18px] md:pt-[30px] font-azeret text-sm leading-[1.4] text-aubergine md:min-h-[185px]"
+              className="flex flex-col gap-1.5 rounded-xl bg-sky p-[18px] font-azeret text-sm leading-[1.4] text-cocoa"
             >
               <p className="text-base leading-[1.2] font-bold">{stat}</p>
               <p>{body}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-10 mb-[30px]">
-          <Lead>among 10 user testing participants, we noticed...</Lead>
-        </div>
+        <Lead>among 10 user testing participants, we noticed...</Lead>
         <TitledNotes notes={testingFindings} />
-      </div>
+      </Subsection>
 
-      <div className="mt-5">
-        <Subheading>how might we questions</Subheading>
-        <ul className="mt-[42px] grid gap-x-4 gap-y-8 font-azeret text-base leading-[1.2] md:grid-cols-3">
+      <Subsection title="how might we questions">
+        <ul className="grid gap-x-4 gap-y-8 font-azeret text-base leading-[1.2] md:grid-cols-3">
           {questions.map(({ id, label, body }) => (
             <li key={id} className="flex flex-col gap-4 text-center">
-              <p className="rounded-xl bg-lilac py-0.5 text-aubergine">
-                {label}
-              </p>
-              <p className="flex min-h-[130px] flex-1 items-center justify-center rounded-xl border border-lilac px-2.5 py-4">
+              <p className="rounded-xl bg-sky py-0.5 text-cocoa">{label}</p>
+              <p className="flex min-h-[100px] flex-1 items-center justify-center rounded-xl border border-sky px-4 py-5">
                 <span>{body}</span>
               </p>
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      </Subsection>
+    </Chapter>
   )
 }
 function Process() {
   return (
-    <section id="process" className="scroll-mt-8">
-      <ChapterHeading>process</ChapterHeading>
-      <div className="mt-[25px]">
+    <Chapter id="process" title="process">
+      <div className="flex flex-col gap-5">
+        <p className={bodyText}>
+          I designed low-fidelity screens for a tutorial page to help users
+          understand features. I took inspiration from the tutorials on
+          Scratch, a block coding website, where you can follow along with a
+          mini-player. This type of design is helpful for multi-step actions
+          like creating projects and adding tasks and their details.
+        </p>
         <LowFiGallery />
       </div>
-      <p className={`mt-6 text-center ${bodyText}`}>
-        I designed low-fidelity screens for a tutorial page to help users
-        understand features. I took inspiration from the tutorials on Scratch, a
-        block coding website, where you can follow along with a mini-player.
-        This type of design is helpful for multi-step actions like creating
-        projects and adding tasks and their details.
-      </p>
-    </section>
+    </Chapter>
   )
 }
 function FinalDesign() {
   return (
-    <section id="final-design" className="scroll-mt-8">
-      <ChapterHeading>final design</ChapterHeading>
-
-      <div className="mt-[35px]">
-        <Subheading>tutorial + quick start guide</Subheading>
-        <p className={`mt-[5px] ${bodyText}`}>
+    <Chapter id="final-design" title="final design">
+      <Subsection title="tutorial + quick start guide">
+        <p className={bodyText}>
           From our user research, we learned that users struggled to understand
           filters, priorities, and where certain tasks were. The tutorial and
           quick start guide help users learn how Todoist works and get them up
           and running without leaving the website.
         </p>
-        <div className="mx-auto mt-[22px] max-w-[602px]">
+        <div className="mx-auto w-full max-w-[602px]">
           <FinalDesignVideo />
         </div>
-        <ul className="mt-8 grid gap-4 font-azeret text-sm text-aubergine sm:mt-[61px] sm:grid-cols-2">
+        <ul className="grid gap-4 font-azeret text-sm text-cocoa sm:grid-cols-2">
           {designResponses.map(({ title, body }) => (
-            <li key={title} className="min-h-[94px] rounded-xl bg-lilac p-3">
-              <h4 className="leading-[17px] font-bold">{title}</h4>
-              <p className="mt-[5px] leading-[19px]">{body}</p>
+            <li key={title} className="rounded-xl bg-sky p-3.5">
+              <h4 className="leading-[17px] font-bold text-navy">{title}</h4>
+              <p className="mt-1.5 leading-[19px]">{body}</p>
             </li>
           ))}
         </ul>
-      </div>
+      </Subsection>
 
-      <div className="mt-[34px]">
-        <Subheading>what my team designed</Subheading>
-        <p className={`mt-[5px] mb-[22px] ${bodyText}`}>
+      <Subsection title="what my team designed">
+        <p className={bodyText}>
           While I designed the tutorial and quick start guide, my teammates
           redesigned Todoist’s main pages based on our research.
         </p>
         <TeamGallery />
-      </div>
-    </section>
+      </Subsection>
+    </Chapter>
   )
 }
 function Closing() {
   return (
-    <section id="closing" className="scroll-mt-8">
-      <ChapterHeading>closing</ChapterHeading>
-      <div className="mt-[35px] rounded-xl bg-lilac px-3 py-2.5 font-azeret text-xl leading-[1.32] font-extrabold text-aubergine">
-        <h3 className="leading-[21px] text-mauve italic">final designs</h3>
-        <p className="mt-[9px]">
+    <Chapter id="closing" title="closing">
+      <div className="rounded-xl bg-sky px-3 pt-2.5 pb-3.5 font-azeret text-cocoa">
+        <h3 className="text-xl leading-[21px] font-extrabold text-navy italic">
+          final designs
+        </h3>
+        <p className="mt-[9px] text-base leading-[21px] font-bold">
           <a
             href={finalDesignsUrl}
             target="_blank"
             rel="noreferrer"
-            className="underline hover:text-mauve"
+            className="underline hover:text-navy"
           >
             Check out our final designs from our last checkpoint!
           </a>
         </p>
-        <p>
+        <p className={bodyText}>
           I created a quick start guide and a tutorial page to help users
           navigate task organization, filters, and other parts of Todoist.
         </p>
       </div>
-      <div className="mt-6">
-        <Subheading>what’s next</Subheading>
-        <p className={`mt-5 ${bodyText}`}>
+      <Subsection title="reflection">
+        <TitledNotes notes={reflections} />
+      </Subsection>
+      <Subsection title="what’s next">
+        <p className={bodyText}>
           Our next step would be to conduct another round of user testing with
           our new designs. We want to see whether tasks and projects are easier
           to navigate, whether the organization system is more digestible to new
           users, and whether users feel less confused while using Todoist.
         </p>
-      </div>
-      <div className="mt-6">
-        <Subheading>reflection</Subheading>
-        <div className="mt-[22px]">
-          <TitledNotes notes={reflections} />
-        </div>
-      </div>
-    </section>
+      </Subsection>
+    </Chapter>
   )
 }
 export default function TodoistPage() {
   usePageTitle(project.title)
   return (
-    <PageShell background="bg-aubergine" navBackground="bg-aubergine-soft">
-      <div className="text-white">
-        <Hero />
-        <div className="mx-auto flex w-full max-w-[1280px]">
-          <aside className="hidden w-[327px] shrink-0 pt-6 pl-12 lg:block">
-            <CaseStudyIndex
-              sections={project.sections}
-              tone="dark"
-              className="top-6"
-            />
-          </aside>
-          <div className="flex min-w-0 flex-1 flex-col gap-[66px] px-5 pt-6 pb-32 sm:px-10 lg:pr-11 lg:pl-[46px]">
-            <Overview />
-            <Research />
-            <Process />
-            <FinalDesign />
-            <Closing />
-          </div>
-        </div>
-      </div>
+    <PageShell background="bg-black">
+      <div className="h-7 bg-[#0c0e18]" />
+      <CaseStudyHero
+        title="TODOIST WEBSITE REDESIGN"
+        keyword="UX/PRODUCT DESIGN"
+        keywordClass="px-[19px]"
+        facts={facts}
+        className="lg:min-h-[641px] lg:grid-cols-[340px_minmax(0,1fr)] lg:pr-[17px] lg:pl-[90px]"
+      >
+        <img
+          src="/images/todoist/tutorial-laptop.png"
+          alt="Laptop showing the redesigned Todoist tutorials window, open on the Understand Your Workspace lesson"
+          width={1658}
+          height={1017}
+          className="mx-auto h-auto w-full max-w-[830px] lg:translate-y-[17px]"
+        />
+      </CaseStudyHero>
+      <CaseStudyBody sections={project.sections}>
+        <Overview />
+        <Research />
+        <Process />
+        <FinalDesign />
+        <Closing />
+      </CaseStudyBody>
     </PageShell>
   )
 }
