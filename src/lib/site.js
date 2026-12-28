@@ -93,9 +93,9 @@ export const site = {
       href: 'https://www.linkedin.com/in/jasmithagarre',
     },
     resume: {
-      label: 'Resume link to add',
-      // TODO: add a resume URL, or drop a PDF in /public and link it here.
-      href: null,
+      label: 'Resume (PDF)',
+      // To update the resume, replace this file in /public.
+      href: '/Jasmitha-Garre-Resume.pdf',
     },
   },
 }
