@@ -15,6 +15,7 @@ import ScreenPanel from '@/components/case-study/ScreenPanel'
 import TabbedFigures from '@/components/case-study/TabbedFigures'
 import { getProject } from '@/lib/site'
 import usePageTitle from '@/lib/usePageTitle'
+import { asset } from '@/lib/asset'
 
 const project = getProject('beauty-bucket')
 const websiteUrl = 'https://cs409finalproject-49v1.onrender.com/'
@@ -30,7 +31,7 @@ const facts = [
   { label: 'Team', value: 'Kayla Sison, Mithali Iyer' },
 ]
 
-const img = (name) => `/images/beauty-bucket/${name}.webp`
+const img = (name) => asset(`/images/beauty-bucket/${name}.webp`)
 
 const why = [
   {
@@ -317,7 +318,7 @@ function FinalDesign() {
       </p>
       <WebsiteLink href={websiteUrl}>Visit the website ↗</WebsiteLink>
       <LaptopVideo
-        src="/videos/beauty-bucket/website.mp4"
+        src={asset('/videos/beauty-bucket/website.mp4')}
         poster={img('website-poster')}
         label="Screen recording of the finished Beauty Bucket website: the feed, shelf, adding a product, wishlist and profile"
         frame={{ src: img('laptop-frame'), width: 1412, height: 759 }}

@@ -17,6 +17,7 @@ import usePageTitle from '@/lib/usePageTitle'
 import CompetitorTable from './CompetitorTable'
 import FinalDesignVideo from './FinalDesignVideo'
 import TeamGallery from './TeamGallery'
+import { asset } from '@/lib/asset'
 const project = getProject('todoist')
 const facts = [
   { label: 'Role', value: 'Designer' },
@@ -84,7 +85,7 @@ const lowFis = [
   {
     id: 'low-fi-1',
     label: 'low-fi #1',
-    src: '/images/todoist/low-fi-1.png',
+    src: asset('/images/todoist/low-fi-1.png'),
     alt: 'Low-fi of a Todoist project with the Help & Resources menu open, listing Tutorials, Templates, Keyboard Shortcuts, Help Center and YouTube Videos',
     width: 1439,
     height: 1024,
@@ -92,7 +93,7 @@ const lowFis = [
   {
     id: 'low-fi-2',
     label: 'low-fi #2',
-    src: '/images/todoist/low-fi-2.png',
+    src: asset('/images/todoist/low-fi-2.png'),
     alt: 'Low-fi of the Tutorials window, open on the Understand Your Workspace lesson with a video and a miniplayer button',
     width: 1439,
     height: 1024,
@@ -100,7 +101,7 @@ const lowFis = [
   {
     id: 'low-fi-3',
     label: 'low-fi #3',
-    src: '/images/todoist/low-fi-3.png',
+    src: asset('/images/todoist/low-fi-3.png'),
     alt: 'Low-fi of a Todoist project with the tutorial video playing in a miniplayer in the bottom corner',
     width: 1439,
     height: 1024,
@@ -110,12 +111,12 @@ const lowFis = [
 const beforeScreens = [
   {
     label: 'Help menu',
-    src: '/images/todoist/before-help-menu.webp',
+    src: asset('/images/todoist/before-help-menu.webp'),
     alt: 'The original Todoist help menu, with Getting started guide marked as a link that leaves the website',
   },
   {
     label: 'Getting started guide, outside the website',
-    src: '/images/todoist/before-getting-started.webp',
+    src: asset('/images/todoist/before-getting-started.webp'),
     alt: 'The Get started with Todoist article in Todoist’s separate help center',
   },
 ]
@@ -352,7 +353,7 @@ export default function TodoistPage() {
         className="lg:min-h-[553px] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-4 lg:pr-24 lg:pl-[clamp(20px,12vw,155px)]"
       >
         <img
-          src="/images/todoist/tutorial-laptop.png"
+          src={asset('/images/todoist/tutorial-laptop.png')}
           alt="Laptop showing the redesigned Todoist tutorials window, open on the Understand Your Workspace lesson"
           width={1658}
           height={1017}

@@ -33,5 +33,13 @@ npm run lint
 
 ## Deploying
 
-This is a single-page app with client-side routes, so the host must serve
-`index.html` for every path (for example, a rewrite of `/*` to `/index.html`).
+Every push to `main` builds the site and publishes it to GitHub Pages at
+<https://jasmithagar.github.io/portfolio/> (`.github/workflows/deploy.yml`).
+In the repository settings, Pages must have its source set to "GitHub Actions".
+
+- The site is served from `/portfolio/`, set as `base` in `vite.config.js`.
+  Change it to `/` if the site moves to its own domain.
+- Wrap addresses of files in `public/` with `asset()` from `src/lib/asset.js`.
+- The build writes a copy of `index.html` for each page, so links to a case
+  study and page refreshes work. A new page outside `/work/` needs a line in
+  `githubPagesRoutes` in `vite.config.js`.

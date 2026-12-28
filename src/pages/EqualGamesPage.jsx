@@ -13,6 +13,7 @@ import {
 import ScreenPanel from '@/components/case-study/ScreenPanel'
 import { getProject } from '@/lib/site'
 import usePageTitle from '@/lib/usePageTitle'
+import { asset } from '@/lib/asset'
 
 const project = getProject('equal-games')
 const websiteUrl = 'https://gooddesignforall.com/a11y_new/#/'
@@ -25,7 +26,7 @@ const facts = [
   { label: 'Team', value: 'Equal Games' },
 ]
 
-const img = (name) => `/images/equal-games/${name}.webp`
+const img = (name) => asset(`/images/equal-games/${name}.webp`)
 
 const lowVisionScreens = [
   {

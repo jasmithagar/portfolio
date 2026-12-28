@@ -1,7 +1,9 @@
-const img = (name) => `/images/costco/${name}.png`
+import { asset } from '@/lib/asset'
+
+const img = (name) => asset(`/images/costco/${name}.png`)
 const recording = (name) => ({
-  src: `/images/costco/${name}-poster.png`,
-  video: `/images/costco/${name}.mp4`,
+  src: asset(`/images/costco/${name}-poster.png`),
+  video: asset(`/images/costco/${name}.mp4`),
   aspect: '178/369',
 })
 /** Jasmitha's own part of the redesign. */
@@ -25,7 +27,7 @@ export const landingPage = {
       note: '(prototype video)',
       stage: 'after',
       src: img('hero-4'),
-      video: '/images/costco/selected-for-you.mp4',
+      video: asset('/images/costco/selected-for-you.mp4'),
     },
   ],
   hmw: [
@@ -90,7 +92,7 @@ export const teamAreas = [
       {
         label: 'Original Warehouse',
         stage: 'before',
-        src: '/images/costco/original-warehouse.jpg',
+        src: asset('/images/costco/original-warehouse.jpg'),
         aspect: '180/369',
       },
       {
@@ -129,7 +131,7 @@ export const teamAreas = [
       {
         label: 'Services in Warehouse',
         stage: 'before',
-        src: '/images/costco/original-warehouse.jpg',
+        src: asset('/images/costco/original-warehouse.jpg'),
         aspect: '180/369',
       },
       {
