@@ -213,7 +213,7 @@ function Research() {
           {surveyStats.map(({ stat, body }) => (
             <li
               key={stat}
-              className="flex flex-col gap-1.5 rounded-xl bg-sky p-[18px] font-azeret text-sm leading-[1.4] text-cocoa"
+              className="flex flex-col gap-1.5 rounded-xl bg-sky p-[18px] font-azeret text-sm leading-[1.4] text-navy"
             >
               <p className="text-base leading-[1.2] font-bold">{stat}</p>
               <p>{body}</p>
@@ -318,7 +318,7 @@ function Closing() {
             href={finalDesignsUrl}
             target="_blank"
             rel="noreferrer"
-            className="underline hover:text-navy"
+            className="underline hover:no-underline"
           >
             Check out our final designs from our last checkpoint!
           </a>

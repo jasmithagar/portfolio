@@ -25,7 +25,7 @@ export default function ScreenPanel({
               style={{ aspectRatio: aspect }}
               className="w-full rounded-lg object-cover"
             />
-            <figcaption className="mt-2 font-azeret text-sm leading-[17px] font-bold text-cocoa">
+            <figcaption className="mt-2 font-azeret text-sm leading-[17px] font-bold text-navy">
               {label}
             </figcaption>
           </figure>

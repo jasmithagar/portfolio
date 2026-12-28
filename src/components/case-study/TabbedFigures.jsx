@@ -37,7 +37,7 @@ export default function TabbedFigures({ label, figures, matted = false }) {
             id={`panel-${id}`}
             aria-labelledby={`tab-${id}`}
             hidden={id !== activeId}
-            className={`mt-5 rounded-xl bg-sky p-3 font-azeret text-cocoa ${title ? 'pb-4' : ''}`}
+            className={`mt-5 rounded-xl bg-sky p-3 font-azeret text-navy ${title ? 'pb-4' : ''}`}
           >
             {matted ? (
               <div className="flex aspect-[839/660] items-center justify-center rounded-lg bg-white p-2 sm:p-5">

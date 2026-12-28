@@ -21,7 +21,7 @@ export function CaseStudyHero({
         <h1 className="font-azeret text-[36px] leading-[1.3] font-semibold sm:text-5xl sm:leading-[1.3]">
           {title}
         </h1>
-        <p className="rounded-xl bg-sky px-[7px] py-1.5 font-azeret text-sm leading-[18px] font-bold text-cocoa">
+        <p className="rounded-xl bg-sky px-[7px] py-1.5 font-azeret text-sm leading-[18px] font-bold text-navy">
           {keyword}
         </p>
         {subtitle ? <p className={`${bodyText} text-sky`}>{subtitle}</p> : null}
@@ -71,7 +71,7 @@ export function Chapter({ id, title, children }) {
 /** Light blue box that introduces a project. */
 export function Callout({ title, children }) {
   return (
-    <div className="rounded-xl bg-sky px-3 pt-2.5 pb-3.5 font-azeret text-cocoa">
+    <div className="rounded-xl bg-sky px-3 pt-2.5 pb-3.5 font-azeret text-navy">
       <h3 className="text-xl leading-[1.24] font-extrabold text-navy italic">
         {title}
       </h3>
@@ -129,7 +129,7 @@ export function Cards({ cards, columns = 3 }) {
       {cards.map(({ title, body }) => (
         <li
           key={title}
-          className="rounded-xl bg-sky p-[18px] font-azeret text-cocoa"
+          className="rounded-xl bg-sky p-[18px] font-azeret text-navy"
         >
           <h4 className="text-base leading-[19px] font-bold">{title}</h4>
           <p className="mt-1.5 text-sm leading-5">{body}</p>
@@ -143,7 +143,7 @@ export function Cards({ cards, columns = 3 }) {
 export function ResponseCards({ cards, columns = 3 }) {
   return (
     <ul
-      className={`grid gap-4 font-azeret text-sm text-cocoa ${columns === 2 ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}
+      className={`grid gap-4 font-azeret text-sm text-navy ${columns === 2 ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}
     >
       {cards.map(({ title, body }) => (
         <li key={title} className="rounded-xl bg-sky p-3.5">
@@ -161,7 +161,7 @@ export function DesignQuestions({ questions }) {
     <ol className="grid gap-x-4 gap-y-8 text-center font-azeret text-base leading-[1.2] md:grid-cols-3">
       {questions.map((question, i) => (
         <li key={i} className="flex flex-col gap-4">
-          <p className="rounded-xl bg-sky py-0.5 text-cocoa">HMW #0{i + 1}</p>
+          <p className="rounded-xl bg-sky py-0.5 text-navy">HMW #0{i + 1}</p>
           <p className="flex min-h-[100px] flex-1 items-center justify-center rounded-xl border border-sky px-4 py-2.5">
             <span>{question}</span>
           </p>
@@ -178,7 +178,7 @@ export function WebsiteLink({ href, children }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="w-fit rounded-xl bg-sky px-4 py-2.5 font-azeret text-sm leading-[18px] font-bold text-cocoa underline-offset-4 outline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white"
+      className="w-fit rounded-xl bg-sky px-4 py-2.5 font-azeret text-sm leading-[18px] font-bold text-navy underline-offset-4 outline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white"
     >
       {children}
     </a>
