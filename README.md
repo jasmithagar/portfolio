@@ -7,11 +7,12 @@ Personal portfolio built from the Figma file "Portfolio" with React, Vite, React
 | Route | Figma frame |
 | --- | --- |
 | `/` | 01 - Home |
-| `/work` | 02 - Projects |
-| `/work/costco` | 03 - Costco app redesign |
-| `/work/equal-games` | 04 - Equal Games |
-| `/work/beauty-bucket` | 05 - Beauty Bucket |
-| `/contact` | 06 - Contact |
+| `/work` | Redirects to the projects on Home |
+| `/work/todoist` | 03 - Todoist website redesign |
+| `/work/costco` | Costco app redesign |
+| `/work/equal-games` | Equal Games |
+| `/work/beauty-bucket` | Beauty Bucket |
+| `/contact` | Contact (not linked) |
 
 ## Develop
 
