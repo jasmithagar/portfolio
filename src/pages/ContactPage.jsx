@@ -1,6 +1,7 @@
 import PageShell from '@/components/PageShell'
 import usePageTitle from '@/lib/usePageTitle'
 import { site } from '@/lib/site'
+import { asset } from '@/lib/asset'
 /** Row of scallops drawn with a repeating SVG pattern. */
 function ScallopTrim({ direction, id }) {
   const path =
@@ -75,7 +76,7 @@ export default function ContactPage() {
               <ContactRow
                 label="RESUME"
                 value={contact.resume.label}
-                href={contact.resume.href}
+                href={asset(contact.resume.href)}
                 small
               />
             ) : null}
