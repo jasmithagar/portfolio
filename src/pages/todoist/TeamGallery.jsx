@@ -76,7 +76,7 @@ function ViewButtons({ views, active, onChange }) {
           type="button"
           aria-pressed={i === active}
           onClick={() => onChange(i)}
-          className={`rounded-[14.5px] border px-3.5 py-1 text-sm leading-[19px] font-bold outline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-cocoa ${i === active ? 'border-cocoa bg-cocoa text-white' : 'cursor-pointer border-cocoa hover:bg-cocoa/10'}`}
+          className={`rounded-[14.5px] border px-3.5 py-1 text-sm leading-[19px] font-bold outline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-navy ${i === active ? 'border-navy bg-navy text-white' : 'cursor-pointer border-navy hover:bg-navy/10'}`}
         >
           {title}
         </button>
@@ -94,7 +94,7 @@ function TeamPanel({ tab, hidden }) {
       id={`panel-${id}`}
       aria-labelledby={`tab-${id}`}
       hidden={hidden}
-      className="mt-5 rounded-xl bg-sky px-3 pt-3 pb-4 font-azeret text-cocoa"
+      className="mt-5 rounded-xl bg-sky px-3 pt-3 pb-4 font-azeret text-navy"
     >
       <img
         key={view.image}

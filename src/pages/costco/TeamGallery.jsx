@@ -22,7 +22,7 @@ export default function TeamGallery() {
           id={`panel-${id}`}
           aria-labelledby={`tab-${id}`}
           hidden={id !== activeId}
-          className="mt-5 rounded-xl bg-sky px-3 pt-3 pb-4 font-azeret text-cocoa"
+          className="mt-5 rounded-xl bg-sky px-3 pt-3 pb-4 font-azeret text-navy"
         >
           {id === activeId ? <AreaDetails area={area} /> : null}
         </div>
@@ -34,7 +34,7 @@ export default function TeamGallery() {
 function AreaDetails({ area }) {
   return (
     <>
-      <div className="rounded-lg bg-cocoa px-4 py-5">
+      <div className="rounded-lg bg-navy px-4 py-5">
         <ScreenRow screens={area.screens} />
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">

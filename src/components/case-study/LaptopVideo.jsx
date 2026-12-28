@@ -67,7 +67,7 @@ export default function LaptopVideo({
       >
         <span
           aria-hidden="true"
-          className={`flex size-14 items-center justify-center rounded-full bg-cocoa/80 transition-opacity ${playing ? 'opacity-0 group-focus-within:opacity-100 group-hover:opacity-100' : ''}`}
+          className={`flex size-14 items-center justify-center rounded-full bg-navy/80 transition-opacity ${playing ? 'opacity-0 group-focus-within:opacity-100 group-hover:opacity-100' : ''}`}
         >
           <svg viewBox="0 0 24 24" className="size-6 fill-white">
             <path
