@@ -23,6 +23,7 @@ const facts = [
   { label: 'Role', value: 'Designer' },
   { label: 'Duration', value: 'Fall 2026' },
   { label: 'Tools', value: 'Figma, Figma Make' },
+  { label: 'Organization', value: 'Design Innovation Illinois' },
   {
     label: 'Team',
     value: 'Megan Tran, Julia Vogrich, Suyi Jiang, Maddie Moore',
@@ -175,6 +176,10 @@ const questions = [
 function Overview() {
   return (
     <Chapter id="overview" title="overview">
+      <p className={bodyText}>
+        I worked on this redesign as part of a team of five in Design Innovation
+        Illinois, a student organization at UIUC.
+      </p>
       <Callout title="context">
         <p>
           Todoist is a productivity website that allows users to add tasks and
@@ -350,6 +355,8 @@ export default function TodoistPage() {
         title="TODOIST WEBSITE REDESIGN"
         keyword="UX DESIGN"
         facts={facts}
+        factsClass="w-[285px]"
+        factsColumns="grid-cols-[135px_1fr]"
         className="lg:min-h-[553px] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-4 lg:pr-24 lg:pl-[clamp(20px,12vw,155px)]"
       >
         <img

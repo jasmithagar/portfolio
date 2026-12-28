@@ -26,6 +26,7 @@ const facts = [
   { label: 'Role', value: 'Designer' },
   { label: 'Duration', value: 'Spring 2026' },
   { label: 'Tools', value: 'Figma' },
+  { label: 'Organization', value: 'Design Innovation Illinois' },
   {
     label: 'Team',
     value: 'Michelle Yi, Megan Tran, Brianna Regione, Diana Ngo',
@@ -141,6 +142,10 @@ const reflections = [
 function Overview() {
   return (
     <Chapter id="overview" title="overview">
+      <p className={bodyText}>
+        I worked on this redesign as part of a team of five in Design Innovation
+        Illinois, a student organization at UIUC.
+      </p>
       <Callout title="what is Costco?">
         <p>
           Costco is a membership-based warehouse retailer. Members shop for
@@ -252,6 +257,8 @@ export default function CostcoPage() {
         keyword="UX DESIGN"
         subtitle="Making Costco’s mobile storefront easier to navigate"
         facts={facts}
+        factsClass="w-[285px]"
+        factsColumns="grid-cols-[135px_1fr]"
         className="lg:min-h-[573px] lg:grid-cols-[370px_minmax(0,694px)] lg:justify-center lg:gap-14 lg:pt-[57px]"
       >
         <ul className="mx-auto grid w-full max-w-[694px] grid-cols-2 gap-5 max-sm:max-w-[330px] sm:grid-cols-4 sm:gap-[26px]">

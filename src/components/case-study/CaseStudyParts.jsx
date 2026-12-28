@@ -10,6 +10,7 @@ export function CaseStudyHero({
   subtitle,
   facts,
   factsClass = 'w-60',
+  factsColumns = 'grid-cols-2',
   className = '',
   children,
 }) {
@@ -29,7 +30,7 @@ export function CaseStudyHero({
           className={`flex flex-col gap-[13px] font-azeret uppercase ${factsClass}`}
         >
           {facts.map((fact) => (
-            <div key={fact.label} className="grid grid-cols-2">
+            <div key={fact.label} className={`grid ${factsColumns}`}>
               <dt className="self-center text-base leading-[21px] font-bold">
                 {fact.label}
               </dt>
