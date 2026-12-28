@@ -18,6 +18,7 @@
     "@fontsource/anonymous-pro": "^5.3.1",
     "@fontsource/dm-serif-display": "^5.3.1",
     "@fontsource/league-script": "^5.3.1",
+    "@fontsource/racing-sans-one": "^6.0.0",
     "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
