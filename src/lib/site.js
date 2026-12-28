@@ -106,7 +106,7 @@ export const projects = [
 ]
 /** Main links, shared by the navbar and footer. Links with no address are left out. */
 export const mainLinks = [
-  { label: 'work', href: '/work' },
+  { label: 'work', href: '/#selected-works' },
   { label: 'about', href: site.aboutHref },
   { label: 'resume', href: site.contact.resume.href, newTab: true },
 ].filter((link) => link.href)

@@ -97,7 +97,7 @@ function SkillsTicker() {
 }
 function SelectedWorks() {
   return (
-    <section className="bg-black">
+    <section id="selected-works" className="bg-black">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-16 md:flex-row md:items-center md:gap-[37px] md:pr-8 md:pb-[61px] md:pl-[66px]">
         <h2 className="shrink-0 font-helvetica text-[40px] leading-[40px] font-bold text-ice md:w-[193px] md:text-[48px]">
           three selected works

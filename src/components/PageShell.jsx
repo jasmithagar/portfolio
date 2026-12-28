@@ -5,14 +5,15 @@ import Navbar from './Navbar'
 
 /** Scrolls to the #hash target after navigation, or to the top for a new page. */
 function useScrollOnNavigate() {
-  const { pathname, hash } = useLocation()
+  // key changes on every click, so repeating a link scrolls back to its target.
+  const { pathname, hash, key } = useLocation()
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     } else {
       window.scrollTo(0, 0)
     }
-  }, [pathname, hash])
+  }, [pathname, hash, key])
 }
 
 export default function PageShell({ children, background, footerTone, navShadow }) {
