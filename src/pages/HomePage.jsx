@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import PageShell from '@/components/PageShell'
+import SkillsTicker from '@/components/SkillsTicker'
 import usePageTitle from '@/lib/usePageTitle'
-import { projects, site } from '@/lib/site'
+import { projects } from '@/lib/site'
 import { asset } from '@/lib/asset'
 export default function HomePage() {
   usePageTitle(null)
@@ -30,27 +31,6 @@ function Hero() {
             className="h-auto w-full md:w-[calc(689*var(--u))]"
           />
         </h1>
-      </div>
-    </section>
-  )
-}
-function SkillsTicker() {
-  const items = site.skills.join(' · ')
-  return (
-    <section
-      aria-label="Skills and interests"
-      className="overflow-hidden border border-white bg-sky py-[23px]"
-    >
-      <p className="sr-only">{site.skills.join(', ')}</p>
-      <div aria-hidden="true" className="flex w-max animate-ticker">
-        {[0, 1].map((copy) => (
-          <span
-            key={copy}
-            className="pl-[27px] font-azeret text-xl leading-[1.55] whitespace-pre text-cocoa-soft sm:text-2xl"
-          >
-            {items} ·
-          </span>
-        ))}
       </div>
     </section>
   )

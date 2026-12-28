@@ -26,7 +26,7 @@ npm run lint
 
 ## Editing content
 
-- Contact details, the About Me text, the skills ticker and the project list: `src/lib/site.js`
+- Contact details, the About Me text and rotating words, the skills ticker and the project list: `src/lib/site.js`
   (the resume URL is still TODO).
 - Costco high-fidelity gallery tabs: `src/pages/costco/gallery-data.js`.
 - Images live in `public/images/`. Prototype recordings were converted from GIF to MP4.
