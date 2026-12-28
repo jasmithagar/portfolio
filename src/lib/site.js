@@ -5,7 +5,6 @@
 export const site = {
   name: 'Jasmitha Garre',
   footerTagline: 'create your dreams',
-  // The resume link stays hidden until it has an address.
   aboutHref: '/about',
   year: 2026,
   intro: 'a senior at university of illinois urbana-champaign',
@@ -106,12 +105,12 @@ export const projects = [
     ],
   },
 ]
-/** Main links, shared by the navbar and footer. Links with no address are left out. */
+/** Main links, shared by the navbar and footer. A link with no address shows but does nothing. */
 export const mainLinks = [
   { label: 'work', href: '/#selected-works' },
   { label: 'about', href: site.aboutHref },
   { label: 'resume', href: site.contact.resume.href, newTab: true },
-].filter((link) => link.href)
+]
 export function getProject(slug) {
   const project = projects.find((p) => p.slug === slug)
   if (!project) throw new Error(`Unknown project: ${slug}`)
