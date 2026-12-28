@@ -1,13 +1,15 @@
-/** A phone screenshot inside the thick black rounded frame used across case studies. */
+/** A phone screenshot or recording with rounded corners. */
 export default function PhoneScreen({
   src,
   video,
   alt,
-  className = 'w-[170px] rounded-[20px]',
+  aspect = '170/369',
+  className = 'h-[369px] rounded-[20px]',
 }) {
   return (
     <div
-      className={`relative aspect-[170/369] shrink-0 overflow-hidden border-8 border-black bg-white ${className}`}
+      style={{ aspectRatio: aspect }}
+      className={`relative shrink-0 overflow-hidden bg-white ${className}`}
     >
       {video ? (
         <video
@@ -21,13 +23,13 @@ export default function PhoneScreen({
           preload="metadata"
           className="absolute inset-0 size-full object-cover"
         />
-      ) : src ? (
+      ) : (
         <img
           src={src}
           alt={alt}
           className="absolute inset-0 size-full object-cover"
         />
-      ) : null}
+      )}
     </div>
   )
 }

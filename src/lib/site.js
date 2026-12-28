@@ -64,12 +64,11 @@ export const projects = [
     shortTitle: 'Costco',
     preview: '/images/projects/costco-preview.png',
     sections: [
-      { id: 'overview', label: 'Overview' },
-      { id: 'user-research', label: 'User research' },
-      { id: 'research-synthesis', label: 'Research synthesis' },
-      { id: 'how-might-we', label: 'How might we?' },
-      { id: 'paper-low-fi', label: 'Paper & low-fi' },
-      { id: 'high-fidelity', label: 'High-fidelity designs' },
+      { id: 'overview', label: 'overview' },
+      { id: 'research', label: 'research' },
+      { id: 'process', label: 'process' },
+      { id: 'final-design', label: 'final design' },
+      { id: 'closing', label: 'closing' },
     ],
   },
   {
@@ -80,9 +79,10 @@ export const projects = [
     shortTitle: 'Equal Games',
     preview: '/images/projects/equal-games-preview.png',
     sections: [
-      { id: 'background', label: 'background' },
-      { id: 'website', label: 'website' },
-      { id: 'thoughts', label: 'thoughts' },
+      { id: 'overview', label: 'overview' },
+      { id: 'games', label: 'games' },
+      { id: 'process', label: 'process' },
+      { id: 'closing', label: 'closing' },
     ],
   },
   {
@@ -93,9 +93,10 @@ export const projects = [
     shortTitle: 'Beauty Bucket',
     preview: '/images/projects/beauty-bucket-preview.png',
     sections: [
-      { id: 'low-fis', label: 'Low-fis' },
-      { id: 'high-fis', label: 'High-fis' },
-      { id: 'next-steps', label: 'Next steps' },
+      { id: 'overview', label: 'overview' },
+      { id: 'process', label: 'process' },
+      { id: 'final-design', label: 'final design' },
+      { id: 'closing', label: 'closing' },
     ],
   },
 ]
@@ -105,8 +106,6 @@ export const mainLinks = [
   { label: 'about', href: site.aboutHref },
   { label: 'resume', href: site.contact.resume.href, newTab: true },
 ].filter((link) => link.href)
-/** The three projects shown on the projects page, in order. Home shows them all. */
-export const featuredProjects = projects.slice(0, 3)
 export function getProject(slug) {
   const project = projects.find((p) => p.slug === slug)
   if (!project) throw new Error(`Unknown project: ${slug}`)
