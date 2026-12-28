@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { asset } from '@/lib/asset'
 import { site } from '@/lib/site'
 
-const SECONDS_PER_WORD = 20
+const SECONDS_PER_WORD = 10
 
 /**
  * The big words that say what Jasmitha is up to, one at a time. Sized in --w,
@@ -24,18 +24,23 @@ export default function RotatingWords({ className }) {
         const words = gsap.utils.toArray('[data-word]')
         const duration = conditions.motion ? 0.6 : 0
         const y = conditions.motion ? 24 : 0
-        let current = 0
-        const showNext = () => {
-          gsap.to(words[current], { autoAlpha: 0, y: -y, duration, ease: 'power2.in' })
-          current = (current + 1) % words.length
-          gsap.fromTo(
-            words[current],
-            { autoAlpha: 0, y },
-            { autoAlpha: 1, y: 0, duration, delay: duration, ease: 'power2.out' },
-          )
+        const wait = SECONDS_PER_WORD - 2 * duration
+        let step
+        // Each change is scheduled by GSAP once the last one is done. A timer
+        // would keep running in a background tab, where animations are paused,
+        // and the words would pile up on top of each other.
+        const showNext = (index) => {
+          const next = (index + 1) % words.length
+          step = gsap
+            .timeline({ delay: wait, onComplete: () => showNext(next) })
+            .to(words[index], { autoAlpha: 0, y: -y, duration, ease: 'power2.in' })
+            .set(words[next], { y })
+            .to(words[next], { autoAlpha: 1, y: 0, duration, ease: 'power2.out' })
         }
-        const timer = setInterval(showNext, SECONDS_PER_WORD * 1000)
-        return () => clearInterval(timer)
+        gsap.set(words, { autoAlpha: 0, y: 0 })
+        gsap.set(words[0], { autoAlpha: 1 })
+        showNext(0)
+        return () => step.kill()
       },
     )
     return () => media.revert()
