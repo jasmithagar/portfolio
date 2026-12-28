@@ -21,6 +21,44 @@ export const site = {
     { label: 'reading', file: 'reading', width: 325 },
     { label: 'cafe-hopping', file: 'cafe-hopping', width: 586 },
   ],
+  albums: [
+    {
+      title: 'octane',
+      artist: 'don toliver',
+      cover: 'octane',
+      href: 'https://open.spotify.com/album/131x9G87mD0hP0hGZc9qYN',
+    },
+    {
+      title: 'so close to what??? (deluxe)',
+      artist: 'tate mcrae',
+      cover: 'so-close-to-what',
+      href: 'https://open.spotify.com/album/4AIX5TN8oT656mgxRwDevJ',
+    },
+    {
+      title: 'chuck timely & the hourglass',
+      artist: 'role model',
+      cover: 'chuck-timely',
+      href: 'https://open.spotify.com/album/7fZFja60WuvgF48NW1au0R',
+    },
+    {
+      title: 'spider-man: across the spider-verse',
+      artist: 'metro boomin',
+      cover: 'spider-verse',
+      href: 'https://open.spotify.com/album/1bwbZJ6khPJyVpOaqgKsoZ',
+    },
+    {
+      title: 'reputation',
+      artist: 'taylor swift',
+      cover: 'reputation',
+      href: 'https://open.spotify.com/album/6DEjYFkNZh67HP7R9PSZvv',
+    },
+    {
+      title: 'hamilton',
+      artist: 'lin-manuel miranda',
+      cover: 'hamilton',
+      href: 'https://open.spotify.com/album/1kCHru7uhxBUdzkm4gzRQc',
+    },
+  ],
   // A skill with a logo (public/images/logos) shows it on hover.
   skills: [
     { name: 'Figma', logo: 'figma' },

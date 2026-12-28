@@ -1,4 +1,5 @@
 import PageShell from '@/components/PageShell'
+import Albums from '@/components/Albums'
 import PhotoColumns from '@/components/PhotoColumns'
 import RotatingWords from '@/components/RotatingWords'
 import usePageTitle from '@/lib/usePageTitle'
@@ -19,6 +20,7 @@ export default function AboutPage() {
           <UpTo />
         </div>
       </div>
+      <Albums />
       <Interests />
     </PageShell>
   )
@@ -74,7 +76,7 @@ function UpTo() {
 
 function Interests() {
   return (
-    <section className="mx-auto w-full max-w-[1440px] px-5 pt-10 pb-16 font-azeret text-lg leading-[30px] text-black sm:px-[34px] sm:text-2xl sm:leading-[30px]">
+    <section className="mx-auto w-full max-w-[1440px] px-5 pt-[25px] pb-16 font-azeret text-lg leading-[30px] text-black sm:px-[34px] sm:text-2xl sm:leading-[30px]">
       <h2 className="font-extrabold">interests:</h2>
       <dl>
         {site.interests.map(({ label, value }) => (
