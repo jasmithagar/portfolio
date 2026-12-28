@@ -1,18 +1,21 @@
 import PageShell from '@/components/PageShell'
 import {
+  Callout,
   CaseStudyBody,
   CaseStudyHero,
   Chapter,
+  DesignQuestions,
   Lead,
+  ResponseCards,
   Subsection,
   TitledNotes,
   bodyText,
 } from '@/components/case-study/CaseStudyParts'
+import TabbedFigures from '@/components/case-study/TabbedFigures'
 import { getProject } from '@/lib/site'
 import usePageTitle from '@/lib/usePageTitle'
 import CompetitorTable from './CompetitorTable'
 import FinalDesignVideo from './FinalDesignVideo'
-import LowFiGallery from './LowFiGallery'
 import TeamGallery from './TeamGallery'
 const project = getProject('todoist')
 const facts = [
@@ -77,6 +80,46 @@ const competitorNotes = [
   'Where it falls behind: calendar and goal tracking. It was the only tool to score red on calendar.',
   'Our takeaway: Todoist makes tasks easy to add, but gives less support for seeing and planning them over time.',
 ]
+const lowFis = [
+  {
+    id: 'low-fi-1',
+    label: 'low-fi #1',
+    src: '/images/todoist/low-fi-1.png',
+    alt: 'Low-fi of a Todoist project with the Help & Resources menu open, listing Tutorials, Templates, Keyboard Shortcuts, Help Center and YouTube Videos',
+    width: 1439,
+    height: 1024,
+  },
+  {
+    id: 'low-fi-2',
+    label: 'low-fi #2',
+    src: '/images/todoist/low-fi-2.png',
+    alt: 'Low-fi of the Tutorials window, open on the Understand Your Workspace lesson with a video and a miniplayer button',
+    width: 1439,
+    height: 1024,
+  },
+  {
+    id: 'low-fi-3',
+    label: 'low-fi #3',
+    src: '/images/todoist/low-fi-3.png',
+    alt: 'Low-fi of a Todoist project with the tutorial video playing in a miniplayer in the bottom corner',
+    width: 1439,
+    height: 1024,
+  },
+]
+
+const beforeScreens = [
+  {
+    label: 'Help menu',
+    src: '/images/todoist/before-help-menu.webp',
+    alt: 'The original Todoist help menu, with Getting started guide marked as a link that leaves the website',
+  },
+  {
+    label: 'Getting started guide, outside the website',
+    src: '/images/todoist/before-getting-started.webp',
+    alt: 'The Get started with Todoist article in Todoist’s separate help center',
+  },
+]
+
 const designResponses = [
   {
     title: 'HMW #01 - Finding Tasks',
@@ -87,6 +130,13 @@ const designResponses = [
     body: 'Having videos to follow along while creating your own projects, tasks, etc., helps users get comfortable with Todoist.',
   },
 ]
+const designDecision = [
+  {
+    title: 'design decision',
+    body: 'One design decision I made was adding a mini-player to the tutorial page. In another class, we had to use Scratch for an assignment, and that inspired me to use one here because it’s helpful to reference and follow along with during multi-step actions. One other option was turning Todoist’s existing tutorial, which opens on a separate page and is full of videos with voiceovers, into a pop-up overlay without a mini-player. Another was placing GIFs on the page, so we combined that idea with the mini-player and used GIFs in the tutorials. This made me realize that interactive elements within the website itself, like clicking next and previous to see each tutorial step by step, help users immerse themselves in the app. It also helped me come up with an even simpler guide, the quick start guide, which gives users a basic understanding of the app without having to exit the website.',
+  },
+]
+
 const reflections = [
   {
     title: 'getting to know Todoist',
@@ -96,65 +146,40 @@ const reflections = [
     title: 'working with Figma Make',
     body: 'This project was also my first time working with Figma Make. Figma Make helped me translate my paper prototypes and low-fi screens into high-fi designs faster. It helped me learn where AI can be helpful and save time, so I can focus on making meaningful designs for the user.',
   },
-  {
-    title: 'design decision',
-    body: 'One design decision I made was adding a mini-player to the tutorial page. In another class, we had to use Scratch for an assignment, and that inspired me to use one here because it’s helpful to reference and follow along with during multi-step actions. One other option was turning Todoist’s existing tutorial, which opens on a separate page and is full of videos with voiceovers, into a pop-up overlay without a mini-player. Another was placing GIFs on the page, so we combined that idea with the mini-player and used GIFs in the tutorials. This made me realize that interactive elements within the website itself, like clicking next and previous to see each tutorial step by step, help users immerse themselves in the app. It also helped me come up with an even simpler guide, the quick start guide, which gives users a basic understanding of the app without having to exit the website.',
-  },
 ]
 const finalDesignsUrl = 'https://www.figma.com/deck/0RUJXUMtkOGZ8aOQ16bIFW'
 const questions = [
-  {
-    id: 'modify',
-    label: 'HMW #01',
-    body: (
-      <>
-        how might we make{' '}
-        <b>
-          modifying <u>tasks</u>
-        </b>{' '}
-        easier to navigate?
-      </>
-    ),
-  },
-  {
-    id: 'view',
-    label: 'HMW #02',
-    body: (
-      <>
-        how might we{' '}
-        <b>
-          organize a view of multiple <u>tasks</u>
-        </b>{' '}
-        in a digestible format?
-      </>
-    ),
-  },
-  {
-    id: 'labels',
-    label: 'HMW #03',
-    body: (
-      <>
-        how might we make different{' '}
-        <b>
-          <u>task</u> labels
-        </b>{' '}
-        more identifiable?
-      </>
-    ),
-  },
+  <>
+    how might we make{' '}
+    <b>
+      modifying <u>tasks</u>
+    </b>{' '}
+    easier to navigate?
+  </>,
+  <>
+    how might we{' '}
+    <b>
+      organize a view of multiple <u>tasks</u>
+    </b>{' '}
+    in a digestible format?
+  </>,
+  <>
+    how might we make different{' '}
+    <b>
+      <u>task</u> labels
+    </b>{' '}
+    more identifiable?
+  </>,
 ]
 function Overview() {
   return (
     <Chapter id="overview" title="overview">
-      <div className="rounded-xl bg-sky px-3 pt-2.5 pb-3.5 font-azeret text-cocoa">
-        <h3 className="text-xl leading-[21px] font-extrabold text-navy italic">
-          context
-        </h3>
-        <p className={`mt-[9px] ${bodyText}`}>
+      <Callout title="context">
+        <p>
           Todoist is a productivity website that allows users to add tasks and
           dates, allowing them to categorize tasks by priority and by project.
         </p>
-      </div>
+      </Callout>
       <Subsection title="the problem">
         <p className={bodyText}>
           However, Todoist struggles to consolidate information in a digestible
@@ -198,17 +223,8 @@ function Research() {
         <TitledNotes notes={testingFindings} />
       </Subsection>
 
-      <Subsection title="how might we questions">
-        <ul className="grid gap-x-4 gap-y-8 font-azeret text-base leading-[1.2] md:grid-cols-3">
-          {questions.map(({ id, label, body }) => (
-            <li key={id} className="flex flex-col gap-4 text-center">
-              <p className="rounded-xl bg-sky py-0.5 text-cocoa">{label}</p>
-              <p className="flex min-h-[100px] flex-1 items-center justify-center rounded-xl border border-sky px-4 py-5">
-                <span>{body}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
+      <Subsection title="how might we?">
+        <DesignQuestions questions={questions} />
       </Subsection>
     </Chapter>
   )
@@ -219,16 +235,24 @@ function Process() {
       <div className="flex flex-col gap-5">
         <p className={bodyText}>
           I designed low-fidelity screens for a tutorial page to help users
-          understand features. I took inspiration from the tutorials on
-          Scratch, a block coding website, where you can follow along with a
-          mini-player. This type of design is helpful for multi-step actions
-          like creating projects and adding tasks and their details.
+          understand features. I took inspiration from the tutorials on Scratch,
+          a block coding website, where you can follow along with a mini-player.
+          This type of design is helpful for multi-step actions like creating
+          projects and adding tasks and their details.
         </p>
-        <LowFiGallery />
+        <TabbedFigures label="Low-fi designs" figures={lowFis} />
       </div>
     </Chapter>
   )
 }
+function StageLabel({ children }) {
+  return (
+    <p className="font-azeret text-xs leading-[14px] font-bold text-sky uppercase">
+      {children}
+    </p>
+  )
+}
+
 function FinalDesign() {
   return (
     <Chapter id="final-design" title="final design">
@@ -239,17 +263,39 @@ function FinalDesign() {
           quick start guide help users learn how Todoist works and get them up
           and running without leaving the website.
         </p>
-        <div className="mx-auto w-full max-w-[602px]">
-          <FinalDesignVideo />
-        </div>
-        <ul className="grid gap-4 font-azeret text-sm text-cocoa sm:grid-cols-2">
-          {designResponses.map(({ title, body }) => (
-            <li key={title} className="rounded-xl bg-sky p-3.5">
-              <h4 className="leading-[17px] font-bold text-navy">{title}</h4>
-              <p className="mt-1.5 leading-[19px]">{body}</p>
+        <ul className="grid gap-x-4 gap-y-8 sm:grid-cols-2">
+          {beforeScreens.map(({ label, src, alt }) => (
+            <li key={label}>
+              <figure className="flex flex-col gap-3.5 text-center font-azeret font-bold">
+                <StageLabel>before</StageLabel>
+                <img
+                  src={src}
+                  alt={alt}
+                  width={1400}
+                  height={933}
+                  loading="lazy"
+                  className="h-auto w-full rounded-xl"
+                />
+                <figcaption className="text-[13px] leading-4">
+                  {label}
+                </figcaption>
+              </figure>
             </li>
           ))}
         </ul>
+        <p className={bodyText}>
+          Before, the getting started guide in the help menu opened a page
+          outside the website. My design still links to that page, since it has
+          more information, but adds another guide inside the website itself.
+        </p>
+        <div className="flex flex-col gap-3.5 text-center">
+          <StageLabel>after</StageLabel>
+          <div className="mx-auto w-full max-w-[602px]">
+            <FinalDesignVideo />
+          </div>
+        </div>
+        <ResponseCards cards={designResponses} columns={2} />
+        <TitledNotes notes={designDecision} />
       </Subsection>
 
       <Subsection title="what my team designed">
@@ -265,11 +311,8 @@ function FinalDesign() {
 function Closing() {
   return (
     <Chapter id="closing" title="closing">
-      <div className="rounded-xl bg-sky px-3 pt-2.5 pb-3.5 font-azeret text-cocoa">
-        <h3 className="text-xl leading-[21px] font-extrabold text-navy italic">
-          final designs
-        </h3>
-        <p className="mt-[9px] text-base leading-[21px] font-bold">
+      <Callout title="final designs">
+        <p className="font-bold">
           <a
             href={finalDesignsUrl}
             target="_blank"
@@ -279,11 +322,11 @@ function Closing() {
             Check out our final designs from our last checkpoint!
           </a>
         </p>
-        <p className={bodyText}>
+        <p>
           I created a quick start guide and a tutorial page to help users
           navigate task organization, filters, and other parts of Todoist.
         </p>
-      </div>
+      </Callout>
       <Subsection title="reflection">
         <TitledNotes notes={reflections} />
       </Subsection>
@@ -302,20 +345,18 @@ export default function TodoistPage() {
   usePageTitle(project.title)
   return (
     <PageShell background="bg-black">
-      <div className="h-7 bg-[#0c0e18]" />
       <CaseStudyHero
         title="TODOIST WEBSITE REDESIGN"
-        keyword="UX/PRODUCT DESIGN"
-        keywordClass="px-[19px]"
+        keyword="UX DESIGN"
         facts={facts}
-        className="lg:min-h-[641px] lg:grid-cols-[340px_minmax(0,1fr)] lg:pr-[17px] lg:pl-[90px]"
+        className="lg:min-h-[553px] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-4 lg:pr-24 lg:pl-[clamp(20px,12vw,155px)]"
       >
         <img
           src="/images/todoist/tutorial-laptop.png"
           alt="Laptop showing the redesigned Todoist tutorials window, open on the Understand Your Workspace lesson"
           width={1658}
           height={1017}
-          className="mx-auto h-auto w-full max-w-[830px] lg:translate-y-[17px]"
+          className="mx-auto h-auto w-full max-w-[673px] lg:translate-y-3.5"
         />
       </CaseStudyHero>
       <CaseStudyBody sections={project.sections}>
