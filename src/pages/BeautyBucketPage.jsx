@@ -10,6 +10,7 @@ import {
   WebsiteLink,
   bodyText,
 } from '@/components/case-study/CaseStudyParts'
+import LaptopVideo from '@/components/case-study/LaptopVideo'
 import ScreenPanel from '@/components/case-study/ScreenPanel'
 import TabbedFigures from '@/components/case-study/TabbedFigures'
 import { getProject } from '@/lib/site'
@@ -315,14 +316,13 @@ function FinalDesign() {
         help code the website.
       </p>
       <WebsiteLink href={websiteUrl}>Visit the website ↗</WebsiteLink>
-      {/* TODO: swap in the recording of the website once the video file is here. */}
-      <img
-        src={img('final-design-laptop')}
-        alt="Laptop showing the feed of the finished Beauty Bucket website"
-        width={1412}
-        height={759}
-        loading="lazy"
-        className="mx-auto h-auto w-full max-w-[706px]"
+      <LaptopVideo
+        src="/videos/beauty-bucket/website.mp4"
+        poster={img('website-poster')}
+        label="Screen recording of the finished Beauty Bucket website: the feed, shelf, adding a product, wishlist and profile"
+        frame={{ src: img('laptop-frame'), width: 1412, height: 759 }}
+        screenClass="top-[5.8%] left-[8.57%] h-[84.19%] w-[82.79%] object-cover"
+        className="mx-auto w-full max-w-[706px]"
       />
       <Subsection title="my work">
         <Cards cards={myWork} />

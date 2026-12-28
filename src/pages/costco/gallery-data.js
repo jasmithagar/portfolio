@@ -20,8 +20,13 @@ export const landingPage = {
       stage: 'after',
       src: img('department-browsing'),
     },
-    // TODO: swap in the prototype video, and label it "(prototype video)" as in Figma.
-    { label: 'Selected For You', stage: 'after', src: img('hero-4') },
+    {
+      label: 'Selected For You',
+      note: '(prototype video)',
+      stage: 'after',
+      src: img('hero-4'),
+      video: '/images/costco/selected-for-you.mp4',
+    },
   ],
   hmw: [
     {

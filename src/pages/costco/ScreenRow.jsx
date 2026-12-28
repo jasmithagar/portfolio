@@ -10,7 +10,7 @@ export default function ScreenRow({ screens }) {
       className="overflow-x-auto font-azeret focus-visible:outline-2 focus-visible:outline-white"
     >
       <ul className="mx-auto flex w-max gap-5">
-        {screens.map(({ label, stage, src, video, aspect }) => (
+        {screens.map(({ label, note, stage, src, video, aspect }) => (
           <li
             key={label}
             className="flex w-[182px] flex-col items-center gap-3 text-center"
@@ -26,6 +26,7 @@ export default function ScreenRow({ screens }) {
             />
             <p className="text-[13px] leading-4 font-bold text-white">
               {label}
+              {note && <span className="block">{note}</span>}
             </p>
           </li>
         ))}
