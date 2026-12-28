@@ -8,21 +8,24 @@ export default function HomePage() {
   usePageTitle(null)
   return (
     <PageShell background="bg-black" navShadow>
-      <Hero />
-      <SkillsTicker />
+      {/* The first screen: nav bar (71px), hero and skills fill the window. */}
+      <div className="flex min-h-[calc(100svh-71px)] flex-col">
+        <Hero />
+        <SkillsTicker />
+      </div>
       <SelectedWorks />
     </PageShell>
   )
 }
 /**
- * Sized in --u, one pixel of the 1281px wide Figma frame. Below md the word
- * fills most of the screen instead.
+ * Takes the height the skills row leaves free. The word is sized in --u, one
+ * pixel of the 1281px wide Figma frame; below md it fills most of the width.
  */
 function Hero() {
   return (
-    <section className="@container overflow-hidden bg-sky">
-      <div className="relative mx-auto max-w-[1440px] [--u:min(100cqw/1281,1.125px)] md:h-[calc(600*var(--u))]">
-        <h1 className="px-5 py-24 md:absolute md:top-[calc(248*var(--u))] md:left-[calc(60*var(--u))] md:p-0">
+    <section className="@container flex flex-1 flex-col justify-center overflow-hidden bg-sky">
+      <div className="mx-auto w-full max-w-[1440px] [--u:min(100cqw/1281,1.125px)]">
+        <h1 className="px-5 py-16 md:px-[calc(60*var(--u))]">
           <img
             src={asset('/images/home/welcome.webp')}
             alt="welcome!"

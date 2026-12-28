@@ -26,9 +26,13 @@ export default function AboutPage() {
   )
 }
 
+/**
+ * The first screen: with the nav bar (71px) it fills the window. On a short
+ * window the portrait shrinks, down to a height that still fits the text.
+ */
 function Intro() {
   return (
-    <section className="relative md:h-[calc(817*var(--u))]">
+    <section className="relative min-h-[calc(100svh-71px)] md:[--h:clamp(max(600*var(--u),480px),100svh-71px,1300*var(--u))] md:h-[var(--h)] md:min-h-0">
       {/* The lettering is a little wider than the page, so its end runs off the
           edge. From md up its top also overlaps the nav bar. */}
       <h1>
@@ -45,7 +49,7 @@ function Intro() {
         alt="Jasmitha smiling, in a black button-up shirt"
         width={888}
         height={1411}
-        className="mx-auto mt-8 h-auto w-[min(70cqw,355px)] rounded-[50px] md:absolute md:top-[calc(206*var(--u))] md:left-[calc(907*var(--u))] md:m-0 md:w-[calc(355*var(--u))] md:rounded-[calc(50*var(--u))]"
+        className="mx-auto mt-8 h-auto w-[min(70cqw,355px)] rounded-[50px] md:absolute md:right-[calc(18*var(--u))] md:bottom-[calc(38*var(--u))] md:m-0 md:h-[min(564*var(--u),var(--h)-244*var(--u))] md:w-auto md:rounded-[calc(50*var(--u))]"
       />
       <p className="px-5 py-8 font-figtree text-xl leading-[1.17] text-burgundy md:absolute md:bottom-[calc(58*var(--u))] md:left-[calc(37*var(--u))] md:w-[max(336*var(--u),300px)] md:p-0 md:text-[length:max(24*var(--u),18px)]">
         {site.bio}
