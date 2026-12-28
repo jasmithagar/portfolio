@@ -3,6 +3,7 @@ import PageShell from '@/components/PageShell'
 import PhotoColumns from '@/components/PhotoColumns'
 import usePageTitle from '@/lib/usePageTitle'
 import { projects, site } from '@/lib/site'
+import { asset } from '@/lib/asset'
 export default function HomePage() {
   usePageTitle(null)
   return (
@@ -23,7 +24,7 @@ function Hero() {
       <div className="relative mx-auto max-w-[1440px] [--u:calc(100cqw/600)] md:h-[calc(770*var(--u))] md:[--u:min(100cqw/1281,1.125px)]">
         <h1 className="flex justify-center py-12 md:absolute md:top-[calc(240*var(--u))] md:left-[calc(63*var(--u))] md:block md:py-0">
           <img
-            src="/images/home/name-script.svg"
+            src={asset('/images/home/name-script.svg')}
             alt="Jasmitha Garre"
             width={417}
             height={324}
@@ -77,7 +78,7 @@ function SelectedWorks() {
               >
                 <div className="aspect-[1093/695] overflow-hidden rounded-[19px] bg-white">
                   <img
-                    src={project.preview}
+                    src={asset(project.preview)}
                     alt=""
                     className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import TabBar from '@/components/case-study/TabBar'
+import { asset } from '@/lib/asset'
 // A tab with more than one view gets buttons that switch between its views.
 const tabs = [
   {
@@ -97,7 +98,7 @@ function TeamPanel({ tab, hidden }) {
     >
       <img
         key={view.image}
-        src={`/images/todoist/${view.image}`}
+        src={asset(`/images/todoist/${view.image}`)}
         alt={view.alt}
         width={2000}
         height={1379}

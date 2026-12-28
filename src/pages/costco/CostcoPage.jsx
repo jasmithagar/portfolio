@@ -18,6 +18,7 @@ import usePageTitle from '@/lib/usePageTitle'
 import { landingPage } from './gallery-data'
 import ScreenRow from './ScreenRow'
 import TeamGallery from './TeamGallery'
+import { asset } from '@/lib/asset'
 
 const project = getProject('costco')
 
@@ -90,7 +91,7 @@ const sketches = [
     label: 'paper sketch #1',
     title: 'Paper sketch · First screen',
     body: 'Reduced repeat links and grouped savings and featured content.',
-    src: '/images/costco/paper-sketch-first-screen.png',
+    src: asset('/images/costco/paper-sketch-first-screen.png'),
     alt: 'Hand-drawn wireframes of the Costco landing page, with notes on what to move, group and keep',
   },
   {
@@ -98,7 +99,7 @@ const sketches = [
     label: 'paper sketch #2',
     title: 'Paper sketch · Scrolled view',
     body: 'Explored where to place brand, deals, and editorial modules.',
-    src: '/images/costco/paper-sketch-scrolled-view.png',
+    src: asset('/images/costco/paper-sketch-scrolled-view.png'),
     alt: 'Hand-drawn wireframe of the landing page after scrolling, with notes on each module',
   },
   {
@@ -106,7 +107,7 @@ const sketches = [
     label: 'low-fi',
     title: 'Low-fi · Landing page',
     body: 'Tested the hierarchy with consistent cards and department tiles.',
-    src: '/images/costco/low-fi-landing-page.png',
+    src: asset('/images/costco/low-fi-landing-page.png'),
     alt: 'Gray low-fi of the landing page with search, savings links, product cards and department tiles',
   },
 ]
@@ -257,7 +258,7 @@ export default function CostcoPage() {
           {heroScreens.map(({ name, alt }) => (
             <li key={name}>
               <PhoneScreen
-                src={`/images/costco/${name}.png`}
+                src={asset(`/images/costco/${name}.png`)}
                 alt={alt}
                 className="w-full rounded-[19px]"
               />

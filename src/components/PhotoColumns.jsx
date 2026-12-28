@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { asset } from '@/lib/asset'
 
 // Seconds for a column to move past all of its photos once.
 const LOOP_SECONDS = 40
@@ -78,7 +79,7 @@ export default function PhotoColumns() {
               {photos.map(({ file, alt }) => (
                 <img
                   key={file}
-                  src={`/images/home/photos/${file}.jpg`}
+                  src={asset(`/images/home/photos/${file}.jpg`)}
                   alt={copy === 0 ? alt : ''}
                   width={792}
                   height={951}
