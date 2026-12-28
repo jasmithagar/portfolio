@@ -3,12 +3,6 @@ import PageShell from '@/components/PageShell'
 import usePageTitle from '@/lib/usePageTitle'
 import { featuredProjects } from '@/lib/site'
 
-// Previews that fill their brown box. The others are shown whole.
-const previewFit = {
-  todoist: 'object-cover',
-  costco: 'object-cover object-top',
-}
-
 export default function WorkPage() {
   usePageTitle('Projects')
   return (
@@ -38,7 +32,7 @@ export default function WorkPage() {
                     <img
                       src={project.preview}
                       alt={`${project.title} preview`}
-                      className={`size-full ${previewFit[project.slug] ?? 'object-contain'}`}
+                      className="size-full object-cover"
                     />
                   </div>
                   <div className="flex flex-col gap-[7px] px-1">

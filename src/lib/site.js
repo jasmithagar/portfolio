@@ -44,10 +44,9 @@ export const projects = [
   {
     slug: 'todoist',
     number: '01',
-    kicker: 'UX/Product design',
+    kicker: 'UX design',
     title: 'Todoist Website Redesign',
     shortTitle: 'Todoist',
-    summary: 'Making Todoist easier to learn, scan, and organize.',
     preview: '/images/projects/todoist-preview.png',
     sections: [
       { id: 'overview', label: 'overview' },
@@ -60,10 +59,9 @@ export const projects = [
   {
     slug: 'costco',
     number: '02',
-    kicker: 'Mobile experience',
+    kicker: 'UX design',
     title: 'Costco App Redesign',
     shortTitle: 'Costco',
-    summary: 'Making Costco’s mobile storefront easier to navigate.',
     preview: '/images/projects/costco-preview.png',
     sections: [
       { id: 'overview', label: 'Overview' },
@@ -77,10 +75,9 @@ export const projects = [
   {
     slug: 'equal-games',
     number: '03',
-    kicker: 'Accessible play',
+    kicker: 'Front-end development',
     title: 'Equal Games',
     shortTitle: 'Equal Games',
-    summary: 'Learn web accessibility through games.',
     preview: '/images/projects/equal-games-preview.png',
     sections: [
       { id: 'background', label: 'background' },
@@ -91,11 +88,9 @@ export const projects = [
   {
     slug: 'beauty-bucket',
     number: '04',
-    kicker: 'Discover & save',
+    kicker: 'Product design',
     title: 'Beauty Bucket',
     shortTitle: 'Beauty Bucket',
-    summary:
-      'A concept for discovering beauty favorites and bringing them together in one place.',
     preview: '/images/projects/beauty-bucket-preview.png',
     sections: [
       { id: 'low-fis', label: 'Low-fis' },
@@ -110,7 +105,7 @@ export const mainLinks = [
   { label: 'about', href: site.aboutHref },
   { label: 'resume', href: site.contact.resume.href, newTab: true },
 ].filter((link) => link.href)
-/** The three projects shown on the home and projects pages, in order. */
+/** The three projects shown on the projects page, in order. Home shows them all. */
 export const featuredProjects = projects.slice(0, 3)
 export function getProject(slug) {
   const project = projects.find((p) => p.slug === slug)
