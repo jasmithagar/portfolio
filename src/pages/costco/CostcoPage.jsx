@@ -21,6 +21,7 @@ import TeamGallery from './TeamGallery'
 import { asset } from '@/lib/asset'
 
 const project = getProject('costco')
+const finalDesignsUrl = 'https://www.figma.com/deck/MdWOIwd9nKoBSSPyqAr0VM'
 
 const facts = [
   { label: 'Role', value: 'Designer' },
@@ -238,6 +239,18 @@ function FinalDesign() {
 function Closing() {
   return (
     <Chapter id="closing" title="closing">
+      <Callout title="final designs">
+        <p className="font-bold">
+          <a
+            href={finalDesignsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:no-underline"
+          >
+            Check out our final designs from our last checkpoint!
+          </a>
+        </p>
+      </Callout>
       <Subsection title="reflection">
         <TitledNotes notes={reflections} />
       </Subsection>
