@@ -11,7 +11,7 @@ export const site = {
   bio: 'hi! im jasmitha! i’m graduating in may with a b.s. in information science from the university of illinois urbana-champaign. i love playing around with color and texture with my work. im a huge supporter of local cafes, most of this portfolio got done in cafes in champaign and the dfw area.',
   interests: [
     { label: 'beli', value: '@jasmitha' },
-    { label: 'currently reading', value: 'the dutch house by amy patchett' },
+    { label: 'currently reading', value: 'the dutch house by ann patchett' },
     { label: 'currently watching', value: 'ghosts (2021)' },
   ],
   skills: [
