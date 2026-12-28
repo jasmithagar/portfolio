@@ -5,10 +5,15 @@
 export const site = {
   name: 'Jasmitha Garre',
   footerTagline: 'create your dreams',
-  // The about and resume links stay hidden until they have an address.
-  aboutHref: null, // TODO: set to '/about' once the About Me page is built.
+  aboutHref: '/about',
   year: 2026,
   intro: 'a senior at university of illinois urbana-champaign',
+  bio: 'hi! im jasmitha! i’m graduating in may with a b.s. in information science from the university of illinois urbana-champaign. i love playing around with color and texture with my work. im a huge supporter of local cafes, most of this portfolio got done in cafes in champaign and the dfw area.',
+  interests: [
+    { label: 'beli', value: '@jasmitha' },
+    { label: 'currently reading', value: 'the dutch house by ann patchett' },
+    { label: 'currently watching', value: 'ghosts (2021)' },
+  ],
   skills: [
     'Figma',
     'Figma Make',
@@ -100,12 +105,12 @@ export const projects = [
     ],
   },
 ]
-/** Main links, shared by the navbar and footer. Links with no address are left out. */
+/** Main links, shared by the navbar and footer. A link with no address shows but does nothing. */
 export const mainLinks = [
   { label: 'work', href: '/#selected-works' },
   { label: 'about', href: site.aboutHref },
   { label: 'resume', href: site.contact.resume.href, newTab: true },
-].filter((link) => link.href)
+]
 export function getProject(slug) {
   const project = projects.find((p) => p.slug === slug)
   if (!project) throw new Error(`Unknown project: ${slug}`)
