@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import PageShell from '@/components/PageShell'
+import PhotoColumns from '@/components/PhotoColumns'
 import usePageTitle from '@/lib/usePageTitle'
 import { projects, site } from '@/lib/site'
 export default function HomePage() {
@@ -12,25 +13,6 @@ export default function HomePage() {
     </PageShell>
   )
 }
-// Two columns of photos. The left one sits higher, so its first photo is cut off.
-const photoColumns = [
-  {
-    className: 'top-[calc(-189*var(--u))]',
-    photos: [
-      { file: 'concert', alt: 'A band on stage, seen from the crowd' },
-      { file: 'plane-window', alt: 'Clouds at sunset through a plane window' },
-      { file: 'palm-trees', alt: 'A row of palm trees under a blue sky' },
-    ],
-  },
-  {
-    className: 'top-[calc(-14*var(--u))]',
-    photos: [
-      { file: 'matcha', alt: 'Two iced strawberry matcha drinks' },
-      { file: 'gowns', alt: 'Draped gowns on mannequins in a museum' },
-      { file: 'flat-lay', alt: 'An iced matcha, sunglasses and lip gloss on a table' },
-    ],
-  },
-]
 /**
  * Sized in --u, one pixel of the 1281px wide Figma frame, so the lettering and
  * photos keep their proportions. Below md the name sits above the photos.
@@ -52,23 +34,7 @@ function Hero() {
           <p className="absolute bottom-[calc(25*var(--u))] left-[calc(4*var(--u))] rotate-180 font-dm-sans text-[calc(24*var(--u))] leading-[1.3] font-semibold text-[#81b4c9] [writing-mode:vertical-rl]">
             what is jasmitha up to?
           </p>
-          {photoColumns.map(({ className, photos }, column) => (
-            <div
-              key={photos[0].file}
-              className={`absolute flex w-[calc(264*var(--u))] flex-col gap-[calc(17*var(--u))] ${column === 0 ? 'right-[calc(296*var(--u))]' : 'right-[calc(12*var(--u))]'} ${className}`}
-            >
-              {photos.map(({ file, alt }) => (
-                <img
-                  key={file}
-                  src={`/images/home/photos/${file}.jpg`}
-                  alt={alt}
-                  width={792}
-                  height={951}
-                  className="h-auto w-full"
-                />
-              ))}
-            </div>
-          ))}
+          <PhotoColumns />
         </div>
       </div>
     </section>
