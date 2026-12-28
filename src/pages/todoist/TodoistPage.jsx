@@ -23,6 +23,7 @@ const facts = [
   { label: 'Role', value: 'Designer' },
   { label: 'Duration', value: 'Fall 2026' },
   { label: 'Tools', value: 'Figma, Figma Make' },
+  { label: 'Organization', value: 'Design Innovation Illinois' },
   {
     label: 'Team',
     value: 'Megan Tran, Julia Vogrich, Suyi Jiang, Maddie Moore',
@@ -175,6 +176,10 @@ const questions = [
 function Overview() {
   return (
     <Chapter id="overview" title="overview">
+      <p className={bodyText}>
+        I worked on this redesign as part of a team of five in Design Innovation
+        Illinois, a student organization at UIUC.
+      </p>
       <Callout title="context">
         <p>
           Todoist is a productivity website that allows users to add tasks and
@@ -192,6 +197,10 @@ function Overview() {
           more intuitive experience for users.
         </p>
       </Subsection>
+      <p className="font-azeret text-xs leading-[1.3]">
+        This is a student concept project and is not affiliated with or endorsed
+        by Todoist.
+      </p>
     </Chapter>
   )
 }
@@ -349,8 +358,11 @@ export default function TodoistPage() {
       <CaseStudyHero
         title="TODOIST WEBSITE REDESIGN"
         keyword="UX DESIGN"
+        subtitle="Making Todoist easier to learn and organize"
         facts={facts}
-        className="lg:min-h-[553px] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-4 lg:pr-24 lg:pl-[clamp(20px,12vw,155px)]"
+        factsClass="w-[285px]"
+        factsColumns="grid-cols-[135px_1fr]"
+        className="lg:min-h-[613px] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-4 lg:pr-24 lg:pl-[clamp(20px,12vw,155px)]"
       >
         <img
           src={asset('/images/todoist/tutorial-laptop.png')}

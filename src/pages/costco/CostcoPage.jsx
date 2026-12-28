@@ -21,11 +21,13 @@ import TeamGallery from './TeamGallery'
 import { asset } from '@/lib/asset'
 
 const project = getProject('costco')
+const finalDesignsUrl = 'https://www.figma.com/deck/MdWOIwd9nKoBSSPyqAr0VM'
 
 const facts = [
   { label: 'Role', value: 'Designer' },
   { label: 'Duration', value: 'Spring 2026' },
   { label: 'Tools', value: 'Figma' },
+  { label: 'Organization', value: 'Design Innovation Illinois' },
   {
     label: 'Team',
     value: 'Michelle Yi, Megan Tran, Brianna Regione, Diana Ngo',
@@ -141,6 +143,10 @@ const reflections = [
 function Overview() {
   return (
     <Chapter id="overview" title="overview">
+      <p className={bodyText}>
+        I worked on this redesign as part of a team of five in Design Innovation
+        Illinois, a student organization at UIUC.
+      </p>
       <Callout title="what is Costco?">
         <p>
           Costco is a membership-based warehouse retailer. Members shop for
@@ -155,6 +161,10 @@ function Overview() {
           views, making the app feel fragmented.
         </p>
       </Subsection>
+      <p className="font-azeret text-xs leading-[1.3]">
+        This is a student concept project and is not affiliated with or endorsed
+        by Costco.
+      </p>
     </Chapter>
   )
 }
@@ -229,6 +239,18 @@ function FinalDesign() {
 function Closing() {
   return (
     <Chapter id="closing" title="closing">
+      <Callout title="final designs">
+        <p className="font-bold">
+          <a
+            href={finalDesignsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:no-underline"
+          >
+            Check out our final designs from our last checkpoint!
+          </a>
+        </p>
+      </Callout>
       <Subsection title="reflection">
         <TitledNotes notes={reflections} />
       </Subsection>
@@ -252,6 +274,8 @@ export default function CostcoPage() {
         keyword="UX DESIGN"
         subtitle="Making Costco’s mobile storefront easier to navigate"
         facts={facts}
+        factsClass="w-[285px]"
+        factsColumns="grid-cols-[135px_1fr]"
         className="lg:min-h-[573px] lg:grid-cols-[370px_minmax(0,694px)] lg:justify-center lg:gap-14 lg:pt-[57px]"
       >
         <ul className="mx-auto grid w-full max-w-[694px] grid-cols-2 gap-5 max-sm:max-w-[330px] sm:grid-cols-4 sm:gap-[26px]">
