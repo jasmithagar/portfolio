@@ -28,6 +28,7 @@ function githubPagesRoutes() {
       for (const { slug } of projects) {
         copyFileSync(index, join(outDir, 'work', `${slug}.html`))
       }
+      copyFileSync(index, join(outDir, 'about.html'))
       copyFileSync(index, join(outDir, 'contact.html'))
       copyFileSync(index, join(outDir, '404.html'))
     },

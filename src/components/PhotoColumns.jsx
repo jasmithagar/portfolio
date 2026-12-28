@@ -10,7 +10,7 @@ const LOOP_SECONDS = 40
 const columns = [
   {
     direction: 'up',
-    className: 'right-[calc(296*var(--u))] top-[calc(-189*var(--u))]',
+    className: 'right-[calc(295*var(--u))] top-[calc(-118*var(--u))]',
     photos: [
       { file: 'concert', alt: 'A band on stage, seen from the crowd' },
       { file: 'plane-window', alt: 'Clouds at sunset through a plane window' },
@@ -19,7 +19,7 @@ const columns = [
   },
   {
     direction: 'down',
-    className: 'right-[calc(12*var(--u))] top-[calc(-14*var(--u))]',
+    className: 'right-[calc(11*var(--u))] top-[calc(57*var(--u))]',
     photos: [
       { file: 'matcha', alt: 'Two iced strawberry matcha drinks' },
       { file: 'gowns', alt: 'Draped gowns on mannequins in a museum' },
@@ -79,7 +79,7 @@ export default function PhotoColumns() {
               {photos.map(({ file, alt }) => (
                 <img
                   key={file}
-                  src={asset(`/images/home/photos/${file}.jpg`)}
+                  src={asset(`/images/about/photos/${file}.jpg`)}
                   alt={copy === 0 ? alt : ''}
                   width={792}
                   height={951}

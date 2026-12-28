@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import PageShell from '@/components/PageShell'
-import PhotoColumns from '@/components/PhotoColumns'
 import usePageTitle from '@/lib/usePageTitle'
 import { projects, site } from '@/lib/site'
 import { asset } from '@/lib/asset'
@@ -15,28 +14,22 @@ export default function HomePage() {
   )
 }
 /**
- * Sized in --u, one pixel of the 1281px wide Figma frame, so the lettering and
- * photos keep their proportions. Below md the name sits above the photos.
+ * Sized in --u, one pixel of the 1281px wide Figma frame. Below md the name
+ * fills most of the screen instead.
  */
 function Hero() {
   return (
     <section className="@container overflow-hidden bg-sky">
-      <div className="relative mx-auto max-w-[1440px] [--u:calc(100cqw/600)] md:h-[calc(770*var(--u))] md:[--u:min(100cqw/1281,1.125px)]">
-        <h1 className="flex justify-center py-12 md:absolute md:top-[calc(240*var(--u))] md:left-[calc(63*var(--u))] md:block md:py-0">
+      <div className="relative mx-auto max-w-[1440px] [--u:min(100cqw/1281,1.125px)] md:h-[calc(600*var(--u))]">
+        <h1 className="px-5 py-24 md:absolute md:top-[calc(131*var(--u))] md:left-[calc(21*var(--u))] md:p-0">
           <img
-            src={asset('/images/home/name-script.svg')}
+            src={asset('/images/home/name.webp')}
             alt="Jasmitha Garre"
-            width={417}
-            height={324}
-            className="h-auto w-[calc(417*var(--u))]"
+            width={689}
+            height={268}
+            className="h-auto w-full md:w-[calc(689*var(--u))]"
           />
         </h1>
-        <div className="relative h-[calc(770*var(--u))] overflow-hidden md:absolute md:inset-y-0 md:right-0 md:w-[calc(605*var(--u))]">
-          <p className="absolute bottom-[calc(25*var(--u))] left-[calc(4*var(--u))] rotate-180 font-dm-sans text-[calc(24*var(--u))] leading-[1.3] font-semibold text-[#81b4c9] [writing-mode:vertical-rl]">
-            what is jasmitha up to?
-          </p>
-          <PhotoColumns />
-        </div>
       </div>
     </section>
   )
@@ -65,7 +58,7 @@ function SkillsTicker() {
 function SelectedWorks() {
   return (
     <section id="selected-works" className="bg-black text-white">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 pt-10 pb-8 sm:px-12">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 pt-10 pb-8 sm:px-12 md:pt-5 md:pb-11">
         <h2 className="font-figtree text-[28px] leading-[44px] font-bold sm:text-4xl sm:leading-[44px]">
           selected works
         </h2>

@@ -13,6 +13,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource/dm-serif-display'
 import './index.css'
 import HomePage from './pages/HomePage.jsx'
+import AboutPage from './pages/AboutPage.jsx'
 import CostcoPage from './pages/costco/CostcoPage.jsx'
 import EqualGamesPage from './pages/EqualGamesPage.jsx'
 import BeautyBucketPage from './pages/BeautyBucketPage.jsx'
@@ -32,6 +33,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/work/equal-games" element={<EqualGamesPage />} />
         <Route path="/work/beauty-bucket" element={<BeautyBucketPage />} />
         <Route path="/work/todoist" element={<TodoistPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
