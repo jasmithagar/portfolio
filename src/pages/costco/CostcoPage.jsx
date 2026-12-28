@@ -160,6 +160,10 @@ function Overview() {
           views, making the app feel fragmented.
         </p>
       </Subsection>
+      <p className="font-azeret text-xs leading-[1.3]">
+        This is a student concept project and is not affiliated with or endorsed
+        by Costco.
+      </p>
     </Chapter>
   )
 }
