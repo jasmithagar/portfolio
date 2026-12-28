@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import PageShell from '@/components/PageShell'
+import SkillsTicker from '@/components/SkillsTicker'
 import usePageTitle from '@/lib/usePageTitle'
-import { projects, site } from '@/lib/site'
+import { projects } from '@/lib/site'
 import { asset } from '@/lib/asset'
 export default function HomePage() {
   usePageTitle(null)
@@ -14,43 +15,22 @@ export default function HomePage() {
   )
 }
 /**
- * Sized in --u, one pixel of the 1281px wide Figma frame. Below md the name
+ * Sized in --u, one pixel of the 1281px wide Figma frame. Below md the word
  * fills most of the screen instead.
  */
 function Hero() {
   return (
     <section className="@container overflow-hidden bg-sky">
       <div className="relative mx-auto max-w-[1440px] [--u:min(100cqw/1281,1.125px)] md:h-[calc(600*var(--u))]">
-        <h1 className="px-5 py-24 md:absolute md:top-[calc(131*var(--u))] md:left-[calc(21*var(--u))] md:p-0">
+        <h1 className="px-5 py-24 md:absolute md:top-[calc(248*var(--u))] md:left-[calc(60*var(--u))] md:p-0">
           <img
-            src={asset('/images/home/name.webp')}
-            alt="Jasmitha Garre"
-            width={689}
-            height={268}
-            className="h-auto w-full md:w-[calc(689*var(--u))]"
+            src={asset('/images/home/welcome.webp')}
+            alt="welcome!"
+            width={622}
+            height={124}
+            className="h-auto w-full md:w-[calc(622*var(--u))]"
           />
         </h1>
-      </div>
-    </section>
-  )
-}
-function SkillsTicker() {
-  const items = site.skills.join(' · ')
-  return (
-    <section
-      aria-label="Skills and interests"
-      className="overflow-hidden border border-white bg-sky py-[23px]"
-    >
-      <p className="sr-only">{site.skills.join(', ')}</p>
-      <div aria-hidden="true" className="flex w-max animate-ticker">
-        {[0, 1].map((copy) => (
-          <span
-            key={copy}
-            className="pl-[27px] font-azeret text-xl leading-[1.55] whitespace-pre text-cocoa-soft sm:text-2xl"
-          >
-            {items} ·
-          </span>
-        ))}
       </div>
     </section>
   )
