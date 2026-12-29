@@ -8,18 +8,28 @@ export const site = {
   aboutHref: '/about',
   year: 2026,
   intro: 'a senior at university of illinois urbana-champaign',
-  bio: 'hi! im jasmitha! i’m graduating in may with a b.s. in information science from the university of illinois urbana-champaign. i love playing around with color and texture with my work. im a huge supporter of local cafes, most of this portfolio got done in cafes in champaign and the dfw area.',
-  interests: [
-    { label: 'beli', value: '@jasmitha' },
+  bio: 'hi! im jasmitha! i’m graduating in may with a b.s. in information science from the university of illinois urbana-champaign. i love being creative, whether it’s editing videos or laser-cutting wood. im a huge supporter of local cafes, most of this portfolio got done in cafes in champaign and the dfw area.',
+  beli: {
+    handle: '@jasmitha',
+    photos: ['three-matchas', 'strawberry-matcha'],
+    lines: [
+      'traveling? at least 3 new cafes to add to the beli.',
+      'studying? a warm ambient cafe with a hot drink',
+      'catching up with friends? a bright cafe with good matcha.',
+    ],
+  },
+  currently: [
     { label: 'currently reading', value: 'the dutch house by ann patchett' },
     { label: 'currently watching', value: 'ghosts (2021)' },
   ],
-  // The big words under "what is jasmitha up to?", in the order they show.
-  upTo: [
-    { label: 'listening to music', file: 'listening-to-music', width: 485 },
-    { label: 'traveling', file: 'traveling', width: 379 },
-    { label: 'reading', file: 'reading', width: 325 },
-    { label: 'cafe-hopping', file: 'cafe-hopping', width: 586 },
+  // The numbered photos on About Me, in order. Files in public/images/about/photos.
+  photos: [
+    { file: 'three-matchas', alt: 'Three iced matchas on a wooden table, from above' },
+    { file: 'strawberry-matcha', alt: 'Two iced strawberry matcha drinks' },
+    { file: 'plane-window', alt: 'Clouds at sunset through a plane window' },
+    { file: 'concert', alt: 'A band on stage, seen from the crowd' },
+    { file: 'gowns', alt: 'Draped gowns on mannequins in a museum' },
+    { file: 'palm-trees', alt: 'A row of palm trees under a blue sky' },
   ],
   // color is the background of the label that replaces the mouse.
   albums: [

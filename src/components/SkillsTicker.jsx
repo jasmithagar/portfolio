@@ -112,7 +112,7 @@ export default function SkillsTicker() {
   return (
     <section
       aria-label="Skills and interests"
-      className="relative overflow-x-clip border border-white bg-sky py-[23px]"
+      className="relative overflow-x-clip bg-wine-deep py-[23px]"
     >
       <p className="sr-only">
         {site.skills.map(({ name }) => name).join(', ')}
@@ -128,7 +128,7 @@ export default function SkillsTicker() {
         {[0, 1].map((copy) => (
           <span
             key={copy}
-            className="pl-[27px] font-azeret text-xl leading-[1.55] whitespace-pre text-cocoa-soft sm:text-2xl"
+            className="pl-[27px] font-azeret text-xl leading-[1.55] whitespace-pre text-white sm:text-2xl"
           >
             {site.skills.map(({ name, logo, bare }, index) => (
               <Fragment key={name}>
