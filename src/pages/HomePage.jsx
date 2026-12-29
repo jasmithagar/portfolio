@@ -17,24 +17,15 @@ export default function HomePage() {
     </PageShell>
   )
 }
-/**
- * Takes the height the skills row leaves free. The word is sized in --u, one
- * pixel of the 1281px wide Figma frame; below md it fills most of the width.
- */
+/** Takes the height the skills row leaves free. */
 function Hero() {
   return (
-    <section className="@container flex flex-1 flex-col justify-center overflow-hidden bg-sky">
-      <div className="mx-auto w-full max-w-[1440px] [--u:min(100cqw/1281,1.125px)]">
-        <h1 className="px-5 py-16 md:px-[calc(60*var(--u))]">
-          <img
-            src={asset('/images/home/welcome.webp')}
-            alt="welcome!"
-            width={622}
-            height={124}
-            className="h-auto w-full md:w-[calc(622*var(--u))]"
-          />
-        </h1>
-      </div>
+    <section className="@container flex flex-1 flex-col justify-center overflow-hidden bg-wine text-white">
+      <h1 className="mx-auto w-full max-w-[1440px] px-5 py-16 font-figtree text-[clamp(38px,5cqw,72px)] leading-[1.0625] font-extrabold italic sm:px-[47px]">
+        jasmitha garre’s
+        <br />
+        portfolio
+      </h1>
     </section>
   )
 }

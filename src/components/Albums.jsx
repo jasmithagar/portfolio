@@ -49,42 +49,40 @@ export default function Albums() {
   const isMouse = (event) => event.pointerType === 'mouse'
 
   return (
-    <section className="mx-auto w-full max-w-[1440px] px-2.5 pt-2.5">
-      <div className="flex flex-col items-center gap-2.5 border border-black px-2.5 py-[15px]">
-        <h2 className="font-figtree text-[32px] leading-[30px] font-extrabold text-[#65001c]">
-          spotify
-        </h2>
-        <ul className="grid w-full max-w-[932px] grid-cols-3 gap-2.5 md:grid-cols-6">
-          {site.albums.map((album) => (
-            <li key={album.cover}>
-              <a
-                href={album.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${album.title} by ${album.artist}, on Spotify`}
-                onPointerEnter={(event) =>
-                  isMouse(event) && showLabel(album, event.clientX, event.clientY)
-                }
-                onPointerMove={(event) =>
-                  isMouse(event) && moveLabel(event.clientX, event.clientY)
-                }
-                onPointerLeave={hideLabel}
-                onFocus={(event) => handleFocus(event, album)}
-                onBlur={hideLabel}
-                className="block aspect-square cursor-none outline-offset-2 focus-visible:outline-2 focus-visible:outline-black"
-              >
-                <img
-                  src={asset(`/images/about/albums/${album.cover}.jpg`)}
-                  alt=""
-                  width={450}
-                  height={450}
-                  className="size-full object-cover"
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section>
+      <h2 className="font-anon text-[32px] leading-[30px] font-bold">
+        most listened to albums:
+      </h2>
+      <ul className="mt-2.5 grid max-w-[932px] grid-cols-3 gap-2.5 md:grid-cols-6">
+        {site.albums.map((album) => (
+          <li key={album.cover}>
+            <a
+              href={album.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${album.title} by ${album.artist}, on Spotify`}
+              onPointerEnter={(event) =>
+                isMouse(event) && showLabel(album, event.clientX, event.clientY)
+              }
+              onPointerMove={(event) =>
+                isMouse(event) && moveLabel(event.clientX, event.clientY)
+              }
+              onPointerLeave={hideLabel}
+              onFocus={(event) => handleFocus(event, album)}
+              onBlur={hideLabel}
+              className="block aspect-square cursor-none outline-offset-2 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <img
+                src={asset(`/images/about/albums/${album.cover}.jpg`)}
+                alt=""
+                width={450}
+                height={450}
+                className="size-full object-cover"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
       <div
         ref={label}
         aria-hidden="true"
